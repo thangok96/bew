@@ -1,38 +1,44 @@
-# Bản cứu dữ liệu & giao diện — pianohanoi.com
+# Piano Miền Bắc — Website Bán Đàn Piano & Nhạc Cụ
 
-- **Nguồn:** `https://pianohanoi.com/`
-- **Nền tảng phát hiện được:** Haravan (`Shop ID: 200000359259`, `Theme ID: 1000910870`, CDN `*.hstatic.net`)
+Website thương mại điện tử **Piano Miền Bắc** cung cấp các sản phẩm đàn piano cơ, piano điện, organ, guitar và phụ kiện nhạc cụ chính hãng.
 
-## 1. Cấu trúc thư mục đã lưu
+## Cấu trúc dự án
 
 ```text
-D:\Thắng p\
+.
 ├── README.md
-├── frontend\
-│   ├── index.html               # Trang chủ (đã trỏ link CSS/JS/ảnh nội bộ để mở offline)
-│   ├── pages\                   # Toàn bộ 14 trang tĩnh (giới thiệu, liên hệ, chính sách, ...)
-│   ├── templates\               # 4 trang mẫu giao diện (collection.html, product.html, blog.html, article.html)
-│   └── assets\
-│       ├── css\                 # timber.scss.css, suplo-style.scss.css (đã sửa đường dẫn font/ảnh nội bộ)
-│       ├── js\                  # jquery, plugins.js, script.js, timber.js, ajax-cart.js
-│       ├── fonts\               # Font icon của theme (icons.eot/ttf/woff/svg)
-│       └── images\              # Logo, banner, icon giao diện và ảnh trang chủ/mẫu
-└── data\
-    ├── collections.json         # Toàn bộ 115 danh mục (JSON gốc Haravan)
-    ├── collections.csv          # Toàn bộ 115 danh mục (mở trực tiếp bằng Excel)
-    ├── products.json            # Toàn bộ 1.957 sản phẩm (đầy đủ tên, giá, biến thể, mô tả HTML, tags, link ảnh)
-    ├── products.csv             # Toàn bộ 1.957 sản phẩm (mở trực tiếp bằng Excel / dùng import lại)
-    ├── pages.json               # Danh mục 14 trang tĩnh đã lưu
-    └── sitemaps\                # Toàn bộ sitemap XML gốc + danh sách URL (products, blogs, pages, collections)
+├── frontend/
+│   ├── index.html               # Trang chủ
+│   ├── pages/                   # Các trang tĩnh (Giới thiệu, Liên hệ, Chính sách, Bảo hành, ...)
+│   ├── templates/               # Các mẫu giao diện (danh mục, chi tiết sản phẩm, danh sách blog, bài viết)
+│   └── assets/
+│       ├── css/                 # Stylesheet giao diện
+│       ├── js/                  # Script tương tác, slider, giỏ hàng, tìm kiếm
+│       ├── fonts/               # Bộ icon & font chữ
+│       └── images/              # Logo Piano Miền Bắc, banner, icon và hình ảnh giao diện
+└── data/
+    ├── collections.json         # Danh mục sản phẩm (115 danh mục - JSON)
+    ├── collections.csv          # Danh mục sản phẩm (CSV mở bằng Excel)
+    ├── products.json            # Danh sách sản phẩm đầy đủ (1.957 sản phẩm - JSON)
+    ├── products.csv             # Danh sách sản phẩm (CSV mở bằng Excel)
+    ├── pages.json               # Danh mục các trang tĩnh
+    └── sitemaps/                # Danh sách URL danh mục, sản phẩm, trang tĩnh và bài viết
 ```
 
-## 2. Những gì KHÔNG thể cứu từ bên ngoài (và cách lấy lại chính chủ)
+## Xem trước giao diện
 
-1. **Source gốc backend / template `.liquid` / đơn hàng / khách hàng:**
-   - Vì `pianohanoi.com` đang chạy trực tiếp trên nền tảng **Haravan**, nếu bạn là chủ shop hãy đăng nhập trang quản trị Haravan (`https://pianohanoi.com/admin` hoặc `myharavan.com`) → **Giao diện** → **Xuất giao diện (.zip)** để lấy toàn bộ source `.liquid` gốc, và xuất Excel sản phẩm/đơn hàng/khách hàng.
-2. **Dữ liệu/source từng lưu riêng trên VPS:**
-   - Không thể truy cập vào VPS từ ngoài Internet nếu mất mật khẩu. Hãy đăng nhập trang quản trị của **nhà cung cấp VPS** (DigitalOcean, Vultr, Viettel, FPT, Azdigi, Inet, v.v.) và dùng tính năng **Reset Root Password** hoặc **Console/VNC + Rescue Mode** để đặt lại mật khẩu mà không mất dữ liệu.
+1. Clone repository về máy:
+   ```bash
+   git clone https://github.com/thangok96/bew.git
+   ```
+2. Mở trực tiếp `frontend/index.html` bằng trình duyệt, hoặc chạy một web server nội bộ:
+   ```bash
+   python -m http.server 8080 --directory frontend
+   ```
+   Sau đó truy cập `http://localhost:8080`.
 
-## 3. Lưu ý mở rộng
+## Dữ liệu sản phẩm & danh mục
 
-- Bộ này chưa tải toàn bộ ảnh gốc của 1.957 sản phẩm (~12.400 ảnh) và nội dung 1.308 bài blog để giữ dung lượng gọn (~40 MB). Toàn bộ đường dẫn ảnh CDN và URL bài viết đã được giữ nguyên trong `data\products.json`, `data\products.csv` và `data\sitemaps\urls_blogs.txt` để có thể tải bổ sung khi cần.
+- `data/products.json` / `data/products.csv`: chứa đầy đủ thông tin sản phẩm (tên, giá, biến thể, mô tả, tags, đường dẫn ảnh).
+- `data/collections.json` / `data/collections.csv`: chứa toàn bộ 115 danh mục sản phẩm.
+- `data/sitemaps/`: chứa danh sách URL đầy đủ để mở rộng tải thêm bài viết blog và kho ảnh sản phẩm về lưu trữ nội bộ/CDN.
