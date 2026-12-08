@@ -1,0 +1,16 @@
+# Large media & downloaded product images
+media/
+
+# Python virtual environments & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.part
+
+# Node dependencies
+node_modules/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
