@@ -1,0 +1,1206 @@
+[
+  {
+    "id": 1004131087,
+    "title": "Grand Piano Blüthner",
+    "handle": "grand-piano-bl-thner",
+    "description": "",
+    "published_at": "2024-05-26T02:19:14+00:00",
+    "updated_at": "2024-05-26T02:19:28+00:00",
+    "image": null,
+    "products_count": 7
+  },
+  {
+    "id": 1004131086,
+    "title": "Grand Piano C. Bechstein",
+    "handle": "grand-piano-c-bechstein",
+    "description": "",
+    "published_at": "2024-05-26T02:18:33+00:00",
+    "updated_at": "2024-06-20T08:57:29+00:00",
+    "image": null,
+    "products_count": 8
+  },
+  {
+    "id": 1004131085,
+    "title": "Grand Piano Steinway & Sons",
+    "handle": "grand-piano-steinway-sons",
+    "description": "",
+    "published_at": "2024-05-26T02:17:25+00:00",
+    "updated_at": "2024-05-26T02:18:04+00:00",
+    "image": null,
+    "products_count": 26
+  },
+  {
+    "id": 1004047071,
+    "title": "Multi-Effects",
+    "handle": "multi-effects",
+    "description": "",
+    "published_at": "2024-03-20T03:55:53+00:00",
+    "updated_at": "2024-03-20T10:38:46+00:00",
+    "image": null,
+    "products_count": 7
+  },
+  {
+    "id": 1004047067,
+    "title": "Effects",
+    "handle": "effects",
+    "description": "",
+    "published_at": "2024-03-20T03:46:04+00:00",
+    "updated_at": "2024-03-20T03:49:31+00:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 1003966581,
+    "title": "Integrated Effects",
+    "handle": "integrated-effects",
+    "description": "",
+    "published_at": "2024-01-21T08:17:22+00:00",
+    "updated_at": "2024-01-21T08:17:53+00:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 1003946806,
+    "title": "Amply",
+    "handle": "amply",
+    "description": "",
+    "published_at": "2024-01-02T03:48:51+00:00",
+    "updated_at": "2024-01-02T03:49:44+00:00",
+    "image": null,
+    "products_count": 17
+  },
+  {
+    "id": 1003946763,
+    "title": "Amply Trống Điện",
+    "handle": "amply-trong-dien",
+    "description": "",
+    "published_at": "2024-01-02T03:25:08+00:00",
+    "updated_at": "2024-01-02T03:25:54+00:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 1003946718,
+    "title": "Amply Guitar Bass",
+    "handle": "amply-guitar-bass",
+    "description": "",
+    "published_at": "2024-01-02T02:53:31+00:00",
+    "updated_at": "2024-01-02T02:53:56+00:00",
+    "image": null,
+    "products_count": 1
+  },
+  {
+    "id": 1003940299,
+    "title": "Amply Guitar Điện",
+    "handle": "amply-guitar-dien",
+    "description": "",
+    "published_at": "2023-12-27T09:06:00+00:00",
+    "updated_at": "2023-12-27T09:11:47+00:00",
+    "image": null,
+    "products_count": 10
+  },
+  {
+    "id": 1003930464,
+    "title": "Amply Guitar Acoustic",
+    "handle": "amply-guitar-acoustic",
+    "description": "",
+    "published_at": "2023-12-23T10:42:28+00:00",
+    "updated_at": "2023-12-23T10:44:43+00:00",
+    "image": null,
+    "products_count": 4
+  },
+  {
+    "id": 1003923237,
+    "title": "Phụ kiện Piano - Organ",
+    "handle": "phu-kien-piano-organ",
+    "description": "",
+    "published_at": "2023-12-16T10:34:52+00:00",
+    "updated_at": "2023-12-16T10:36:25+00:00",
+    "image": null,
+    "products_count": 29
+  },
+  {
+    "id": 1003918042,
+    "title": "Piano Điện Nux Mới",
+    "handle": "piano-dien-nux-moi",
+    "description": "",
+    "published_at": "2023-12-12T08:15:02+00:00",
+    "updated_at": "2024-10-16T02:27:32+00:00",
+    "image": null,
+    "products_count": 12
+  },
+  {
+    "id": 1003915419,
+    "title": "Piano Điện Xách Tay Mới",
+    "handle": "piano-dien-xach-tay-moi",
+    "description": "",
+    "published_at": "2023-12-09T09:39:23+00:00",
+    "updated_at": "2024-04-17T07:15:02+00:00",
+    "image": null,
+    "products_count": 13
+  },
+  {
+    "id": 1003908944,
+    "title": "Nhạc cụ bộ hơi",
+    "handle": "nhac-cu-bo-hoi",
+    "description": "",
+    "published_at": "2023-12-04T04:18:12+00:00",
+    "updated_at": "2023-12-04T04:20:37+00:00",
+    "image": null,
+    "products_count": 51
+  },
+  {
+    "id": 1003863789,
+    "title": "Đàn piano điện mới bán chạy",
+    "handle": "dan-piano-dien-moi-ban-chay",
+    "description": "",
+    "published_at": "2023-11-02T09:13:14+00:00",
+    "updated_at": "2024-04-06T07:58:47+00:00",
+    "image": null,
+    "products_count": 16
+  },
+  {
+    "id": 1003838359,
+    "title": "Piano điện Korg mới",
+    "handle": "piano-dien-krog-moi",
+    "description": "",
+    "published_at": "2023-10-18T09:18:35+00:00",
+    "updated_at": "2023-10-18T10:56:32+00:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 1003838168,
+    "title": "Piano  điện Mayga mới",
+    "handle": "piano-dien-mayga-moi",
+    "description": "",
+    "published_at": "2023-10-18T08:17:07+00:00",
+    "updated_at": "2023-10-18T08:17:40+00:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 1003838167,
+    "title": "Piano điện Flykeys mới",
+    "handle": "piano-dien-flykeys-moi",
+    "description": "",
+    "published_at": "2023-10-18T08:15:20+00:00",
+    "updated_at": "2023-10-21T12:21:29+00:00",
+    "image": null,
+    "products_count": 21
+  },
+  {
+    "id": 1003838166,
+    "title": "Piano điện Casio mới",
+    "handle": "piano-dien-casio-moi",
+    "description": "",
+    "published_at": "2023-10-18T08:14:27+00:00",
+    "updated_at": "2023-10-18T08:14:56+00:00",
+    "image": null,
+    "products_count": 29
+  },
+  {
+    "id": 1003838161,
+    "title": "Piano điện Roland mới",
+    "handle": "piano-dien-roland-moi",
+    "description": "",
+    "published_at": "2023-10-18T08:12:58+00:00",
+    "updated_at": "2024-05-04T00:38:39+00:00",
+    "image": null,
+    "products_count": 30
+  },
+  {
+    "id": 1003838160,
+    "title": "Piano điện Kawai mới",
+    "handle": "piano-dien-kawai-moi",
+    "description": "",
+    "published_at": "2023-10-18T08:10:55+00:00",
+    "updated_at": "2024-05-04T00:40:42+00:00",
+    "image": null,
+    "products_count": 15
+  },
+  {
+    "id": 1003838135,
+    "title": "PIANO ĐIỆN CŨ",
+    "handle": "piano-dien-cu",
+    "description": "",
+    "published_at": "2023-10-18T08:00:11+00:00",
+    "updated_at": "2023-10-27T07:50:49+00:00",
+    "image": null,
+    "products_count": 474
+  },
+  {
+    "id": 1003838116,
+    "title": "PIANO ĐIỆN MỚI",
+    "handle": "piano-dien-moi-1",
+    "description": "",
+    "published_at": "2023-10-18T07:54:33+00:00",
+    "updated_at": "2024-07-17T09:24:12+00:00",
+    "image": null,
+    "products_count": 173
+  },
+  {
+    "id": 1003835393,
+    "title": "Trống Điện Tử",
+    "handle": "trong-dien-tu",
+    "description": "",
+    "published_at": "2023-10-16T09:28:00+00:00",
+    "updated_at": "2023-10-16T09:28:25+00:00",
+    "image": null,
+    "products_count": 44
+  },
+  {
+    "id": 1003832169,
+    "title": "Kèn điện",
+    "handle": "ken-dien",
+    "description": "",
+    "published_at": "2023-10-13T09:48:18+00:00",
+    "updated_at": "2023-10-13T09:48:45+00:00",
+    "image": null,
+    "products_count": 5
+  },
+  {
+    "id": 1003814520,
+    "title": "Piano điện mới",
+    "handle": "piano-dien-moi",
+    "description": "",
+    "published_at": "2023-10-03T08:03:18+00:00",
+    "updated_at": "2023-10-04T03:51:37+00:00",
+    "image": null,
+    "products_count": 19
+  },
+  {
+    "id": 1003571017,
+    "title": "Piano Điện Yamaha Mới",
+    "handle": "piano-dien-yamaha-moi",
+    "description": "",
+    "published_at": "2023-04-06T07:07:25+00:00",
+    "updated_at": "2023-11-08T10:13:13+00:00",
+    "image": null,
+    "products_count": 31
+  },
+  {
+    "id": 1003560292,
+    "title": "Kèn Horn",
+    "handle": "ken-horn",
+    "description": "",
+    "published_at": "2023-03-31T07:07:28+00:00",
+    "updated_at": "2023-03-31T07:07:42+00:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 1003560284,
+    "title": "Kèn Trombone",
+    "handle": "ken-trombone",
+    "description": "",
+    "published_at": "2023-03-31T07:06:07+00:00",
+    "updated_at": "2023-03-31T07:06:17+00:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 1003560283,
+    "title": "Kèn Cornet",
+    "handle": "ken-cornet",
+    "description": "",
+    "published_at": "2023-03-31T07:05:15+00:00",
+    "updated_at": "2023-03-31T07:05:38+00:00",
+    "image": null,
+    "products_count": 1
+  },
+  {
+    "id": 1003560281,
+    "title": "Kèn Trumpet",
+    "handle": "ken-trumpet",
+    "description": "",
+    "published_at": "2023-03-31T07:04:03+00:00",
+    "updated_at": "2023-03-31T07:04:12+00:00",
+    "image": null,
+    "products_count": 4
+  },
+  {
+    "id": 1003560279,
+    "title": "Kèn Clarinet",
+    "handle": "ken-clarinet",
+    "description": "",
+    "published_at": "2023-03-31T07:03:14+00:00",
+    "updated_at": "2023-03-31T07:03:26+00:00",
+    "image": null,
+    "products_count": 8
+  },
+  {
+    "id": 1003560277,
+    "title": "Sáo Flute",
+    "handle": "sao-flute",
+    "description": "",
+    "published_at": "2023-03-31T07:00:31+00:00",
+    "updated_at": "2023-04-15T05:40:52+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/flute-yamaha-yfl-211s-1_1b2fe16369004f7297e37fabbd0baff7.jpg",
+      "alt": null
+    },
+    "products_count": 10
+  },
+  {
+    "id": 1003422131,
+    "title": "Upright Piano Victor",
+    "handle": "upright-piano-victor",
+    "description": "",
+    "published_at": "2022-12-14T07:47:32+00:00",
+    "updated_at": "2022-12-14T07:47:54+00:00",
+    "image": null,
+    "products_count": 18
+  },
+  {
+    "id": 1003422129,
+    "title": "Upright Piano Apollo",
+    "handle": "upright-piano-apollo",
+    "description": "",
+    "published_at": "2022-12-14T07:46:49+00:00",
+    "updated_at": "2022-12-14T07:47:15+00:00",
+    "image": null,
+    "products_count": 41
+  },
+  {
+    "id": 1003422128,
+    "title": "Upright Piano Atlas",
+    "handle": "upright-piano-atlas",
+    "description": "",
+    "published_at": "2022-12-14T07:46:06+00:00",
+    "updated_at": "2022-12-14T07:46:38+00:00",
+    "image": null,
+    "products_count": 30
+  },
+  {
+    "id": 1003422127,
+    "title": "Upright Piano Diapason",
+    "handle": "upright-piano-diapason",
+    "description": "",
+    "published_at": "2022-12-14T07:45:16+00:00",
+    "updated_at": "2022-12-14T07:45:55+00:00",
+    "image": null,
+    "products_count": 28
+  },
+  {
+    "id": 1003421926,
+    "title": "Upright Piano Japan",
+    "handle": "upright-piano-japan",
+    "description": "",
+    "published_at": "2022-12-14T05:00:04+00:00",
+    "updated_at": "2023-04-06T09:23:17+00:00",
+    "image": null,
+    "products_count": 256
+  },
+  {
+    "id": 1003421847,
+    "title": "Upright Piano Korean",
+    "handle": "upright-piano-korean",
+    "description": "",
+    "published_at": "2022-12-14T04:24:03+00:00",
+    "updated_at": "2022-12-14T04:58:16+00:00",
+    "image": null,
+    "products_count": 104
+  },
+  {
+    "id": 1003419332,
+    "title": "Kèn Saxophone",
+    "handle": "ken-saxophone",
+    "description": "",
+    "published_at": "2022-12-12T08:54:51+00:00",
+    "updated_at": "2022-12-12T10:53:11+00:00",
+    "image": null,
+    "products_count": 16
+  },
+  {
+    "id": 1002818706,
+    "title": "Guitar 12 String",
+    "handle": "guitar-12-string",
+    "description": "",
+    "published_at": "2021-09-09T08:32:37+00:00",
+    "updated_at": "2021-09-09T10:15:51+00:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 1002803030,
+    "title": "Guitar Electric-Bass",
+    "handle": "guitar-electric-bass",
+    "description": null,
+    "published_at": "2021-08-23T08:57:57+00:00",
+    "updated_at": "2021-08-23T08:58:41+00:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 1002803028,
+    "title": "Guitar Vọng Cổ",
+    "handle": "guitar-vong-co",
+    "description": null,
+    "published_at": "2021-08-23T08:56:12+00:00",
+    "updated_at": "2021-08-23T08:57:55+00:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 1002803027,
+    "title": "Guitar Classic",
+    "handle": "guitar-classic",
+    "description": null,
+    "published_at": "2021-08-23T08:55:33+00:00",
+    "updated_at": "2021-08-23T08:56:04+00:00",
+    "image": null,
+    "products_count": 42
+  },
+  {
+    "id": 1002803026,
+    "title": "Guitar Acoustic",
+    "handle": "guitar-acoustic",
+    "description": null,
+    "published_at": "2021-08-23T08:54:35+00:00",
+    "updated_at": "2021-08-23T08:55:32+00:00",
+    "image": null,
+    "products_count": 144
+  },
+  {
+    "id": 1002803025,
+    "title": "Guitar Mini",
+    "handle": "guitar-mini",
+    "description": null,
+    "published_at": "2021-08-23T08:53:54+00:00",
+    "updated_at": "2021-08-23T08:54:28+00:00",
+    "image": null,
+    "products_count": 4
+  },
+  {
+    "id": 1002802363,
+    "title": "Guitar Morrison",
+    "handle": "guitar-morrison",
+    "description": null,
+    "published_at": "2021-08-22T10:27:32+00:00",
+    "updated_at": "2021-08-22T10:27:53+00:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 1002802362,
+    "title": "Guitar Mantic",
+    "handle": "guitar-mantic",
+    "description": null,
+    "published_at": "2021-08-22T10:26:44+00:00",
+    "updated_at": "2021-08-22T10:27:11+00:00",
+    "image": null,
+    "products_count": 16
+  },
+  {
+    "id": 1002802361,
+    "title": "Guitar Fender",
+    "handle": "guitar-fender",
+    "description": null,
+    "published_at": "2021-08-22T10:25:45+00:00",
+    "updated_at": "2021-08-22T10:26:27+00:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 1002802358,
+    "title": "Guitar Martin",
+    "handle": "guitar-martin",
+    "description": null,
+    "published_at": "2021-08-22T10:24:50+00:00",
+    "updated_at": "2021-08-22T10:25:43+00:00",
+    "image": null,
+    "products_count": 4
+  },
+  {
+    "id": 1002802356,
+    "title": "Guitar Takamine",
+    "handle": "guitar-takamine",
+    "description": "",
+    "published_at": "2021-08-22T10:23:26+00:00",
+    "updated_at": "2021-09-09T08:23:40+00:00",
+    "image": null,
+    "products_count": 30
+  },
+  {
+    "id": 1002802354,
+    "title": "Guitar Cordoba",
+    "handle": "guitar-cordoba",
+    "description": null,
+    "published_at": "2021-08-22T10:19:40+00:00",
+    "updated_at": "2021-08-22T10:22:19+00:00",
+    "image": null,
+    "products_count": 8
+  },
+  {
+    "id": 1002799747,
+    "title": "Piano điện Yamaha",
+    "handle": "piano-dien-yamaha",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/piano-dien-yamaha_cd0ef780d3704a98b06e1aa437a35bf1_grande.jpg\" alt=\"\"></p><p>Đàn <strong><a target=\"_blank\" href=\"https://pianohanoi.com/collections/dan-piano-dien\">piano điện</a> Yamaha</strong> là Top sản phẩm được người dùng lựa chọn hàng đầu khi mới chơi cũng như chơi chuyên nghiệp. Chất lượng âm thanh chân thực được áp dụng ngay từ những model đời cũ, nên khi lựa chọn sản phẩm đàn <strong>piano điện Yamaha</strong> mọi người có thể yên tâm. Mức độ mô phỏng phím đàn mức độ tiêu chuẩn ở các mẫu đàn phổ thông đảm bảo đáp ứng tốt các nhu cầu học tập, giải trí.</p><p>Có thể nói đàn <strong>piano điện Yamaha</strong> là sản phẩm có nhiều mẫu mã, kiểu dáng nhất. Với sự đa dạng này, quý khách hàng có thể thoải mái hơn về sự lựa chọn. Tuy nhiên, nếu là người mới thì việc nhiều mẫu như vậy sẽ gây khó khăn vì sẽ không biết mẫu nào phù hợp. Hãy liên hệ&nbsp;để Piano Hà Nội tư vấn miễn phí mẫu piano điện Yamaha chất lượng nhất, hợp lý nhất với quý khách hàng.</p><p>Một số chuối series model phổ biến nhất của đàn <strong>piano điện Yamaha</strong> là: Series P, Series DUP, Series DGP, <a target=\"_blank\" href=\"https://pianohanoi.com/collections/yamaha-ydp\">Arius YDP</a>, <a target=\"_blank\" href=\"https://pianohanoi.com/collections/yamaha-clp\">Clavinova CLP</a>, Clavinova CVP,...</p><p>&nbsp;</p>",
+    "published_at": "2021-08-19T09:08:31+00:00",
+    "updated_at": "2023-10-18T08:02:27+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/piano-dien-yamaha_f256c053e3af403e9d97db7211839702.jpg",
+      "alt": null
+    },
+    "products_count": 187
+  },
+  {
+    "id": 1002791347,
+    "title": "Grand Piano New",
+    "handle": "grand-piano-new",
+    "description": "",
+    "published_at": "2021-08-11T07:54:33+00:00",
+    "updated_at": "2023-11-01T07:26:28+00:00",
+    "image": null,
+    "products_count": 35
+  },
+  {
+    "id": 1002786988,
+    "title": "Upright Piano New",
+    "handle": "upright-piano-new",
+    "description": null,
+    "published_at": "2021-08-07T14:08:58+00:00",
+    "updated_at": "2021-08-07T14:12:24+00:00",
+    "image": null,
+    "products_count": 14
+  },
+  {
+    "id": 1002773419,
+    "title": "Video",
+    "handle": "video",
+    "description": "",
+    "published_at": "2021-07-27T17:27:01+00:00",
+    "updated_at": "2024-06-16T05:49:02+00:00",
+    "image": null,
+    "products_count": 19
+  },
+  {
+    "id": 1002773059,
+    "title": "Piano điện thương hiệu khác",
+    "handle": "piano-dien-thuong-hieu-khac",
+    "description": null,
+    "published_at": "2021-07-27T10:27:37+00:00",
+    "updated_at": "2021-08-10T04:34:32+00:00",
+    "image": null,
+    "products_count": 419
+  },
+  {
+    "id": 1002771789,
+    "title": "Piano Mới",
+    "handle": "piano-moi",
+    "description": null,
+    "published_at": "2021-07-26T11:11:26+00:00",
+    "updated_at": "2021-07-27T06:19:41+00:00",
+    "image": null,
+    "products_count": 173
+  },
+  {
+    "id": 1002769488,
+    "title": "YAMAHA SERIES DGP",
+    "handle": "yamaha-series-dgp",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/yamaha-series-dgp_ff8a1557a46b4224942885036fe7d9ce_grande.jpg\" alt=\"\"></p><p>Piano&nbsp;<strong>Yamaha Series DGP <em>(Digital Grand Piano)</em></strong>&nbsp;hay còn gọi là mẫu piano điện giả cơ dạng nằm thương hiệu Yamaha. Dòng sản phẩm này có thiết kế như một cây đàn grand piano thu nhỏ, với kiểu dáng sang trọng, phím gỗ, âm thanh cực sắc nét. Khi dùng sản phẩm piano điện giả cơ này vẫn đảm bảo việc cảm nhận tốt như chơi trên đàn piano cơ mà vẫn thuận lợi cho to nhỏ âm lượng hay đeo tai nghe khi chơi như những cây đàn điện khác. Thật sự đây là mẫu đàn kết hợp cả cơ cả điện làm hài lòng người dùng nhất. Mẫu&nbsp;Piano&nbsp;<strong>Yamaha Series DGP</strong>&nbsp;gồm một số model như:&nbsp;<em><strong>DGP 1, DGP 2, DGP 5, DGP 7, ,...&nbsp;</strong></em>chủ yếu&nbsp;là màu đen với 2 phiên bản là sơn mờ và sơn bóng.<br><strong>Piano Hà Nội</strong>&nbsp;tự hào là đơn vị nhập khẩu piano hàng đầu và luôn nhập sẵn sản phẩm piano điện giả cơ để phục vụ quý khách hàng. Kính mời quý khách ghé thăm hệ thống showroom và tổng kho của&nbsp;<strong>Piano Hà Nội</strong>&nbsp;để trải nghiệm và lựa chọn sản phẩm!</p><p>&nbsp;</p><p>&nbsp;</p>",
+    "published_at": "2021-07-24T09:09:59+00:00",
+    "updated_at": "2022-07-14T09:15:57+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/yamaha-series-dgp_ef75a5ba29144464acbdceffa8a5a28c.jpg",
+      "alt": null
+    },
+    "products_count": 4
+  },
+  {
+    "id": 1002769484,
+    "title": "YAMAHA SERIES DUP",
+    "handle": "yamaha-series-dup",
+    "description": "<p style=\"text-align: center\"><img alt=\"\" src=\"//file.hstatic.net/200000359259/file/yamaha-series-dup_e99f08de1b9a41349e2f9be3a63ecd93_grande.jpg\"></p><p>Piano <strong>Yamaha Series DUP <em>(Digital Upright Piano)</em></strong> hay còn gọi là mẫu piano điện giả cơ dạng đứng thương hiệu Yamaha. Dòng sản phẩm này có thiết kế như một cây đàn cơ thu nhỏ, với kiểu dáng sang trọng, phím gỗ, âm thanh cực sắc nét. Khi dùng sản phẩm piano điện giả cơ này vẫn đảm bảo việc cảm nhận tốt như chơi trên đàn piano cơ mà vẫn thuận lợi cho to nhỏ âm lượng hay đeo tai nghe khi chơi như những cây đàn điện khác. Thật sự đây là mẫu đàn kết hợp cả cơ cả điện làm hài lòng người dùng nhất. Mẫu&nbsp;Piano <strong>Yamaha Series DUP</strong> gồm một số model như: <em><strong>DUP 1, DUP 5, DUP 7, DUP 10, DUP 20,... </strong></em>với nhiều phiên bản màu sắc khác nhau.<br><strong>Piano Hà Nội</strong> tự hào là đơn vị nhập khẩu piano hàng đầu và luôn nhập sẵn sản phẩm piano điện giả cơ để phục vụ quý khách hàng. Kính mời quý khách ghé thăm hệ thống showroom và tổng kho của <strong>Piano Hà Nội</strong> để trải nghiệm và lựa chọn sản phẩm!</p><p>&nbsp;</p>",
+    "published_at": "2021-07-24T09:09:00+00:00",
+    "updated_at": "2022-07-14T09:18:50+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/yamaha-series-dup_c66c19f401644b4a9efda78ed9ac927b.jpg",
+      "alt": null
+    },
+    "products_count": 7
+  },
+  {
+    "id": 1002769406,
+    "title": "Yamaha CVP",
+    "handle": "yamaha-cvp",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/yamaha-series-cvp_0ceeb1dd99aa4b8daaabc599a5a5f903_grande.jpg\" alt=\"\"></p><p>Piano <strong>Yamaha Series CVP</strong> là&nbsp;dòng đàn piano điện Yamaha tuyệt vời dành cho người mới với những model thấp và dành cho người&nbsp;chơi đàn chuyên nghiệp hoặc biểu diễn với các dòng cao cấp. Dòng CVP kết hợp giữa Organ (Keyboard) vào trong một cây đàn piano điện với nhiều chức năng và màn hình LCD cỡ lớn. CVP có kích thước to hơn CLP và dĩ nhiên mức giá cũng cao hơn. Nếu bạn chưa phải người chơi chuyên nghiệp hoặc chỉ muốn chơi piano mà không cần keyboard thì có thể tham khảo qua các dòng khác của Yamaha.</p><p><strong>Piano Hà Nội</strong>&nbsp;tự hào là đơn vị nhập khẩu piano hàng đầu và luôn nhập sẵn sản phẩm piano điện Yamaha&nbsp;để phục vụ quý khách hàng. Kính mời quý khách ghé thăm hệ thống showroom và tổng kho của&nbsp;<strong>Piano Hà Nội</strong>&nbsp;để trải nghiệm và lựa chọn sản phẩm!</p><p>&nbsp;</p>",
+    "published_at": "2021-07-24T08:22:34+00:00",
+    "updated_at": "2022-07-14T10:24:31+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/yamaha-series-cvp_71eed5af2f3349feb7ea754cd29cdf2c.jpg",
+      "alt": null
+    },
+    "products_count": 50
+  },
+  {
+    "id": 1002769404,
+    "title": "Yamaha CLP",
+    "handle": "yamaha-clp",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/yamaha-series-clp_287835868e8b4322b5953ea768004ffe_grande.jpg\" alt=\"\"></p><p>iano <strong>Yamaha Series CLP</strong> là dòng đàn piano điện phổ biến của Yamaha thích hợp cho tất cả các đối tượng từ người mới bắt đầu học piano cho đến người chơi chuyên nghiệp. Với các chức năng và nút bấm đơn giản dễ sử dụng. Những sản phẩm thuộc dòng CLP thường có trọng lượng và kích thước lớn, thiết kế đẹp mắt và chắc chắn. Chất lượng âm thanh của những cây đàn CLP rất tốt với âm thanh trong trẻo. vượt trội hơn dòng Portable và YDP. Cùng với bàn phím đầm tay, cảm giác phím nặng giống với một cây đàn piano cơ nhất. Đây là dòng piano điện cao cấp nên có giá thành khá đắt.</p><p><strong>Piano Hà Nội</strong>&nbsp;tự hào là đơn vị nhập khẩu piano hàng đầu và luôn nhập sẵn sản phẩm piano điện Yamaha&nbsp;để phục vụ quý khách hàng. Kính mời quý khách ghé thăm hệ thống showroom và tổng kho của&nbsp;<strong>Piano Hà Nội</strong>&nbsp;để trải nghiệm và lựa chọn sản phẩm!</p><p>&nbsp;</p>",
+    "published_at": "2021-07-24T08:22:17+00:00",
+    "updated_at": "2022-07-14T10:54:09+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/yamaha-series-clp_d8f880d5905d480d9a136afd005257e0.jpg",
+      "alt": null
+    },
+    "products_count": 84
+  },
+  {
+    "id": 1002769403,
+    "title": "Yamaha YDP",
+    "handle": "yamaha-ydp",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/yamaha-series-ydp_dadfa15b723c45eba21e6e7c88f4e777_grande.jpg\" alt=\"\"></p><p>&nbsp;</p><p>Piano&nbsp;<strong>Yamaha Series YDP&nbsp;<em>(Yamaha Digital&nbsp;Piano)</em></strong>&nbsp;là cấp độ đầu vào của những cây đàn piano kỹ thuật số mà Yamaha sản xuất. Kiểu dáng thiết kế nhỏ gọn nhưng rất&nbsp;sang trọng, dễ đặt ở mọi không gian. Âm thanh sắc nét cho người chơi cảm giác chân thật nhất<br><strong>Piano Hà Nội</strong>&nbsp;tự hào là đơn vị nhập khẩu piano hàng đầu và luôn nhập sẵn sản phẩm piano điện giả cơ để phục vụ quý khách hàng. Kính mời quý khách ghé thăm hệ thống showroom và tổng kho của&nbsp;<strong>Piano Hà Nội</strong>&nbsp;để trải nghiệm và lựa chọn sản phẩm!</p>",
+    "published_at": "2021-07-24T08:21:55+00:00",
+    "updated_at": "2022-07-14T09:55:31+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/yamaha-series-ydp_cf275aa0804c43a7bb49b9e4ba11c0cb.jpg",
+      "alt": null
+    },
+    "products_count": 34
+  },
+  {
+    "id": 1002769401,
+    "title": "YAMAHA SERIES P",
+    "handle": "yamaha-p",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/yamaha-p_ee79859e2ff04fd59450213ef4e9021e_grande.jpg\" alt=\"\"></p><p>Piano <strong>Yamaha Series P</strong> là chuỗi sản phẩm piano điện thương hiệu Yamaha với kiểu dáng nhỏ gọn nhất. Có thể dùng chân gỗ thường hoặc chân chữ X tiện lợi.<br>Chất lượng phím đàn và âm thanh của <strong>Yamaha Series P</strong> rất chân thực, sắc nét và có mức mô phỏng sát với độ nặng của đàn piano cơ nên sự lựa chọn model này để bắt đầu học tập là rất hợp lý</p><p>Piano Hà Nội luôn có sẵn hàng các model thuộc chuỗi sản phẩm này, kính mới quý khách ghé thăm trải nghiệm và lựa chọn.</p><p>&nbsp;</p>",
+    "published_at": "2021-07-24T08:21:03+00:00",
+    "updated_at": "2022-04-14T11:17:26+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/yamaha-p_12984fdd29874bdfa87de602a4c47e22.jpg",
+      "alt": null
+    },
+    "products_count": 15
+  },
+  {
+    "id": 1002768571,
+    "title": "Đàn Ukulele",
+    "handle": "dan-ukulele",
+    "description": null,
+    "published_at": "2021-07-23T11:18:05+00:00",
+    "updated_at": "2021-07-23T11:19:07+00:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 1002768504,
+    "title": "Keyboard",
+    "handle": "keyboard",
+    "description": null,
+    "published_at": "2021-07-23T10:25:48+00:00",
+    "updated_at": "2021-08-14T03:06:38+00:00",
+    "image": null,
+    "products_count": 87
+  },
+  {
+    "id": 1002760875,
+    "title": "Guitar Yamaha",
+    "handle": "guitar-yamaha",
+    "description": null,
+    "published_at": "2021-07-18T02:53:37+00:00",
+    "updated_at": "2021-08-10T04:31:14+00:00",
+    "image": null,
+    "products_count": 19
+  },
+  {
+    "id": 1002760874,
+    "title": "Organ Krog",
+    "handle": "organ-krog",
+    "description": null,
+    "published_at": "2021-07-18T02:51:55+00:00",
+    "updated_at": "2021-08-14T03:06:17+00:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 1002760873,
+    "title": "Organ Roland",
+    "handle": "organ-roland",
+    "description": null,
+    "published_at": "2021-07-18T02:50:47+00:00",
+    "updated_at": "2021-08-14T03:05:51+00:00",
+    "image": null,
+    "products_count": 7
+  },
+  {
+    "id": 1002760872,
+    "title": "Phụ kiện Guitar",
+    "handle": "phu-kien-guitar",
+    "description": "",
+    "published_at": "2021-07-18T02:49:31+00:00",
+    "updated_at": "2023-12-27T11:31:23+00:00",
+    "image": null,
+    "products_count": 42
+  },
+  {
+    "id": 1002760868,
+    "title": "Organ Casio",
+    "handle": "organ-casio",
+    "description": null,
+    "published_at": "2021-07-18T02:47:31+00:00",
+    "updated_at": "2021-08-14T03:04:45+00:00",
+    "image": null,
+    "products_count": 61
+  },
+  {
+    "id": 1002758942,
+    "title": "Phụ kiện",
+    "handle": "phu-kien",
+    "description": "",
+    "published_at": "2021-07-16T09:34:26+00:00",
+    "updated_at": "2023-10-16T04:26:52+00:00",
+    "image": null,
+    "products_count": 63
+  },
+  {
+    "id": 1002758797,
+    "title": "Upright Piano Youngchang",
+    "handle": "upright-piano-youngchang",
+    "description": null,
+    "published_at": "2021-07-16T08:07:03+00:00",
+    "updated_at": "2021-07-21T04:35:59+00:00",
+    "image": null,
+    "products_count": 47
+  },
+  {
+    "id": 1002756987,
+    "title": "Sản Phẩm Hot",
+    "handle": "san-pham-hot",
+    "description": "",
+    "published_at": "2021-07-15T02:52:29+00:00",
+    "updated_at": "2023-04-26T08:16:08+00:00",
+    "image": null,
+    "products_count": 11
+  },
+  {
+    "id": 1002756562,
+    "title": "Nhạc cụ khác",
+    "handle": "nhac-cu-khac",
+    "description": "",
+    "published_at": "2021-07-14T10:21:31+00:00",
+    "updated_at": "2023-12-14T12:24:35+00:00",
+    "image": null,
+    "products_count": 133
+  },
+  {
+    "id": 1002756559,
+    "title": "Phụ kiện organ",
+    "handle": "phu-kien-organ",
+    "description": null,
+    "published_at": "2021-07-14T10:19:02+00:00",
+    "updated_at": "2021-07-16T09:34:09+00:00",
+    "image": null,
+    "products_count": 5
+  },
+  {
+    "id": 1002756558,
+    "title": "Phụ kiện Piano",
+    "handle": "phu-kien-piano",
+    "description": "",
+    "published_at": "2021-07-14T10:18:06+00:00",
+    "updated_at": "2023-12-04T09:04:16+00:00",
+    "image": null,
+    "products_count": 25
+  },
+  {
+    "id": 1002756554,
+    "title": "Guitar cho người mới",
+    "handle": "guitar-cho-nguoi-moi",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/dan-guitar-cho-nguoi-moi_4b2cbc9344884d8780c9026212c16e98_grande.jpg\" alt=\"\"></p><p><strong>Đàn Guitar cho người mới</strong> cho rất nhiều mẫu phụ thuộc vào nhu cầu học tập, độ tuổi, mức tài chính đầu tư ban đầu.</p><p>Thông thường người mới học hay dùng mẫu đàn <em><strong><a target=\"_blank\" href=\"https://pianohanoi.com/collections/guitar-classic\">guitar classic</a></strong></em> khi tập sẽ đỡ đau tay hơn. Tuy nhiên, các bạn trẻ với độ tuổi thanh thiếu niên có sở thích đệm hát có thể lựa chọn mẫu đàn <a target=\"_blank\" href=\"https://pianohanoi.com/collections/guitar-acoustic\"><em><strong>guitar acoustic</strong></em></a> để cho âm thanh vang.</p><p>Một số thương hiệu đàn guitar phổ biến được nhiều người lựa chọn như: <em><a target=\"_blank\" href=\"https://pianohanoi.com/collections/guitar-ba-don\">Guitar Ba Đờn</a></em>, <em><a target=\"_blank\" href=\"https://pianohanoi.com/collections/guitar-rosen\">Guitar Rosen</a></em>, Guitar Takla, Guitar Epiphone, Guitar Yamaha,...</p><p>Hãy liên hệ ngay với <strong>Piano Hà Nội</strong> để có được sự lựa chọn ưng ý nhất các mẫu guitar</p><p>&nbsp;</p>",
+    "published_at": "2021-07-14T10:16:55+00:00",
+    "updated_at": "2022-04-14T08:54:04+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/dan-guitar-cho-nguoi-moi_2671a2269ae24736a62e41350f035bf3.jpg",
+      "alt": null
+    },
+    "products_count": 38
+  },
+  {
+    "id": 1002756552,
+    "title": "Guitar Rosen",
+    "handle": "guitar-rosen",
+    "description": null,
+    "published_at": "2021-07-14T10:16:29+00:00",
+    "updated_at": "2021-07-14T10:16:54+00:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 1002756548,
+    "title": "Guitar Taylor",
+    "handle": "guitar-taylor",
+    "description": null,
+    "published_at": "2021-07-14T10:16:05+00:00",
+    "updated_at": "2021-07-14T10:16:26+00:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 1002756544,
+    "title": "Guitar Takla",
+    "handle": "guitar-takla",
+    "description": "",
+    "published_at": "2021-07-14T10:15:37+00:00",
+    "updated_at": "2021-09-01T08:26:42+00:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 1002756542,
+    "title": "Guitar Epiphone",
+    "handle": "guitar-epiphone",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/guitar-epiphone_9f9cb4effd624264bef8af2fc3cfacca_grande.jpg\" alt=\"\"></p><p><strong>Epiphone</strong> là một thương hiệu nhạc cụ của Mỹ có nguồn gốc từ một doanh nghiệp sản xuất nhạc cụ được thành lập vào năm 1873 bởi Anastasios Stathopoulos tại Smyrna , Đế chế Ottoman và chuyển đến thành phố New York vào năm 1908. Sau khi tiếp quản công việc kinh doanh của cha mình, Epaminondas Stathopoulos đã đặt tên cho công ty là \" Epiphone \"là sự kết hợp giữa biệt danh\" Epi \"và hậu tố\" -phone \"(từ tiếng Hy Lạp phon- ,\" voice \") vào năm 1928, cùng năm nó bắt đầu sản xuất guitar.<br>&nbsp;</p><p style=\"text-align: right;\"><em>Theo Wblog.wiki</em><br>&nbsp;</p><p><strong>Piano Hà Nội </strong>là đơn vị uy tín hàng đầu&nbsp;nhập khẩu và&nbsp;phân phối sản phẩm <strong>Epiphone</strong>. Với hàng trăm&nbsp;mẫu có sẵn tại kho và hệ thống showroom, quý khách có thể ghé thăm trải nghiệm và lựa chọn.</p>",
+    "published_at": "2021-07-14T10:14:38+00:00",
+    "updated_at": "2022-07-13T11:22:22+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/guitar-epiphone_cb6329527bb246f891e3c640a86c252d.jpg",
+      "alt": null
+    },
+    "products_count": 23
+  },
+  {
+    "id": 1002756541,
+    "title": "Guitar Ba Đờn",
+    "handle": "guitar-ba-don",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/guitar-ba-don_29cbec49b2cf4cc89c6a130b8e05cd09_grande.jpg\" alt=\"\"></p><p><strong>Guitar Ba Đờn</strong> là thương hiệu đàn guitar nổi tiếng của Việt Nam từ thập niên 1960. BA ĐỜN hiện nay do 7 người con của ông Ba Đờn quản lý, xưởng rộng trên 700m2 với hơn 100 người thợ sản xuất hơn 5000 cây đàn mỗi tháng.<br>Trong số các thương hiệu đàn guitar nổi tiếng ở Việt Nam phải kể đến Guitar Ba đờn vì xưởng này đã có lịch sử hơn nửa thế kỷ làm đàn. Cho đến nay số lượng đàn sản xuất và phân phối trên thị trường toàn quốc mỗi ngày một tăng cao.</p><p>Piano Hà Nội là đơn vị uy tín hàng đầu phân phối sản phẩm Guitar Ba Đờn. Với hàng trăm&nbsp;mẫu có sẵn tại kho và hệ thống showroom, quý khách có thể ghé thăm trải nghiệm và lựa chọn.</p><p>&nbsp;</p>",
+    "published_at": "2021-07-14T10:14:14+00:00",
+    "updated_at": "2022-07-13T10:20:15+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/guitar-ba-don_c5c874a841d849c09fd4969cbbe8e146.jpg",
+      "alt": null
+    },
+    "products_count": 56
+  },
+  {
+    "id": 1002756540,
+    "title": "Guitar Secondhand",
+    "handle": "guitar-secondhand",
+    "description": null,
+    "published_at": "2021-07-14T10:12:20+00:00",
+    "updated_at": "2021-07-23T10:53:23+00:00",
+    "image": null,
+    "products_count": 38
+  },
+  {
+    "id": 1002756538,
+    "title": "Organ Nhà Thờ",
+    "handle": "organ-nha-tho",
+    "description": null,
+    "published_at": "2021-07-14T10:10:42+00:00",
+    "updated_at": "2021-07-23T11:09:22+00:00",
+    "image": null,
+    "products_count": 11
+  },
+  {
+    "id": 1002756536,
+    "title": "Organ Yamaha",
+    "handle": "organ-yamaha",
+    "description": null,
+    "published_at": "2021-07-14T10:10:18+00:00",
+    "updated_at": "2021-08-10T04:30:38+00:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 1002756535,
+    "title": "Organ Kurzweil",
+    "handle": "organ-kurzweil",
+    "description": null,
+    "published_at": "2021-07-14T10:09:26+00:00",
+    "updated_at": "2021-08-14T03:07:52+00:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 1002756534,
+    "title": "Piano điện giá rẻ",
+    "handle": "piano-dien-gia-re",
+    "description": "",
+    "published_at": "2021-07-14T10:09:02+00:00",
+    "updated_at": "2023-10-18T08:09:19+00:00",
+    "image": null,
+    "products_count": 159
+  },
+  {
+    "id": 1002756533,
+    "title": "Piano điện giả cơ",
+    "handle": "piano-dien-gia-co",
+    "description": "",
+    "published_at": "2021-07-14T10:06:58+00:00",
+    "updated_at": "2023-10-18T08:08:47+00:00",
+    "image": null,
+    "products_count": 31
+  },
+  {
+    "id": 1002756531,
+    "title": "Piano điện Columbia",
+    "handle": "piano-dien-columbia",
+    "description": null,
+    "published_at": "2021-07-14T10:06:21+00:00",
+    "updated_at": "2021-07-14T10:06:59+00:00",
+    "image": null,
+    "products_count": 18
+  },
+  {
+    "id": 1002756529,
+    "title": "Piano điện Technics",
+    "handle": "piano-dien-technics",
+    "description": null,
+    "published_at": "2021-07-14T10:05:43+00:00",
+    "updated_at": "2021-07-14T10:06:22+00:00",
+    "image": null,
+    "products_count": 8
+  },
+  {
+    "id": 1002756526,
+    "title": "Piano điện Casio",
+    "handle": "piano-dien-casio",
+    "description": "",
+    "published_at": "2021-07-14T10:05:18+00:00",
+    "updated_at": "2023-10-18T08:07:01+00:00",
+    "image": null,
+    "products_count": 59
+  },
+  {
+    "id": 1002756525,
+    "title": "Piano điện Korg",
+    "handle": "piano-dien-korg",
+    "description": "",
+    "published_at": "2021-07-14T10:00:12+00:00",
+    "updated_at": "2023-10-18T08:06:32+00:00",
+    "image": null,
+    "products_count": 28
+  },
+  {
+    "id": 1002756523,
+    "title": "Piano điện Kurzweil",
+    "handle": "piano-dien-kurzweil",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/piano-kurzweil_5dadcddf9ff2401fb7abdfb321c2a5a8_grande.jpg\" alt=\"\"></p><p><br><strong>Kurzweil là một thương hiệu đến từ Mỹ</strong>, rất được ưa chuộng tại các nước như Anh, Pháp, Nga, Nhật, Hàn Quốc…và sản phẩm mang thương hiệu <strong>Kurzweil </strong>không chỉ có các nhạc cụ mà còn là phụ kiện, công cụ phát, công cụ sử dụng cho Studio rất phổ biến. Chính vì sự đa dạng về các sản phẩm phân phối mà Kurzweil luôn là một thương hiệu phổ biến và được nhiều người biết đến.</p><p>Piano Hà Nội tự hào là đơn vị nhập khẩu trực tiếp thương hiệu Kurzweil tại thị trường Việt Nam, kính mời quý khách ghé thăm trải nghiệm và lựa chọn sản phẩm tại các hệ thống showroom và đại lý của chúng tôi</p>",
+    "published_at": "2021-07-14T09:59:36+00:00",
+    "updated_at": "2022-07-15T09:48:39+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/piano-kurzweil_1fa9240f719446c08a9cccaf85ccd373.jpg",
+      "alt": null
+    },
+    "products_count": 11
+  },
+  {
+    "id": 1002756522,
+    "title": "Piano điện Bremen",
+    "handle": "piano-dien-bremen",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/piano-bremen_1ea44675779e48948ffddf3c5620b2f7_grande.jpg\" alt=\"\"></p><p>Mẫu đàn piano điện thương hiệu <strong>Bremen</strong> được cải thiện rõ ràng hơn so với nhiều thương hiệu khác cùng khoảng giá. Nổi bật nhất về sự vượt trội của thương hiệu đến từ Đức này&nbsp;đó là cải thiện về công nghệ phím với các kĩ thuật đỉnh cao từ Ý và bộ xử lý âm thanh chọn lọc từ những mẫu đàn piano cơ cao cấp như Steinway. Với sự kết hợp đó đã tạo cảm giác cho người dùng như đang chơi trên cây đàn piano cơ thực sự. Model được nhiều người lựa chọn nhất là <em><a target=\"_blank\" href=\"https://pianohanoi.com/products/piano-bremen-bm363\">Piano Bremen BM363</a></em><br><strong>Piano Hà Nội</strong> tự hào là đơn vị nhập khẩu trực tiếp sản phẩm Piano Bremen và phân phối dòng sản phẩm này tại thị trường Việt Nam. Kính mời quý khách hàng ghé thăm hệ thống showroom và tổng kho của chúng tôi để trải nghiệm và lựa chọn sản phẩm.</p><p>&nbsp;</p>",
+    "published_at": "2021-07-14T09:59:11+00:00",
+    "updated_at": "2022-07-15T02:44:17+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/piano-bremen_f4db964620ca4e29be5123a95422fbc1.jpg",
+      "alt": null
+    },
+    "products_count": 9
+  },
+  {
+    "id": 1002756521,
+    "title": "Piano điện Roland",
+    "handle": "piano-dien-roland",
+    "description": "",
+    "published_at": "2021-07-14T09:58:51+00:00",
+    "updated_at": "2023-10-18T08:05:24+00:00",
+    "image": null,
+    "products_count": 80
+  },
+  {
+    "id": 1002756520,
+    "title": "Piano điện Kawai",
+    "handle": "piano-dien-kawai",
+    "description": "<p style=\"text-align: center\"><img alt=\"\" src=\"//file.hstatic.net/200000359259/file/piano-kawai_b91437f3f0d549c0863ad879451b29f9_grande.jpg\"></p><p>Piano điện thương hiệu <strong>Kawai</strong> là một trong những sản phẩm piano điện được người dùng tin tưởng lựa chọn hàng đầu.&nbsp;</p><p>Thương hiệu Kawai được sáng lập bởi&nbsp;<em><strong>Koichi Kawai</strong></em> bắt nguồn từ các mẫu đàn piano cơ với sự&nbsp;nghiên cứu những vật liệu và công nghệ mới để cải tiến chất lượng âm thanh, độ cảm ứng phím, độ ổn định và độ bền của piano. Và đến năm 1986 Kawai đã giới thiệu những sản phẩm đàn piano điện đầu tiên được tạo ra với sự mô phỏng sát nhất từ chiếc đàn piano cơ của họ. Đến nay, Piano điện thương hiệu <strong>Kawai</strong> sẽ không thể thiếu trong danh mục tìm kiếm và lựa chọn của người tiêu dùng.</p><p>Piano Hà Nội tự hào là một đơn vị nhập khẩu piano điện thương hiệu <strong>Kawai</strong> hàng đầu từ Nhật Bản về thị trường Việt Nam. Với hàng trăm model sẵn có tại hệ thống showroom và tổng khó, kính mời quý khách hàng ghé thăm trải nghiệm và lựa chọn.</p><p>&nbsp;</p>",
+    "published_at": "2021-07-14T09:58:19+00:00",
+    "updated_at": "2023-10-18T08:04:11+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/piano-kawai_eeb9a86bc0824b1782665a0237d75fb6.jpg",
+      "alt": null
+    },
+    "products_count": 83
+  },
+  {
+    "id": 1002756518,
+    "title": "Upright Piano thương hiệu khác",
+    "handle": "upright-piano-thuong-hieu-khac",
+    "description": null,
+    "published_at": "2021-07-14T09:56:23+00:00",
+    "updated_at": "2021-08-12T13:06:32+00:00",
+    "image": null,
+    "products_count": 299
+  },
+  {
+    "id": 1002756512,
+    "title": "Upright Piano Samick",
+    "handle": "upright-piano-samick",
+    "description": null,
+    "published_at": "2021-07-14T09:52:31+00:00",
+    "updated_at": "2021-07-21T04:37:53+00:00",
+    "image": null,
+    "products_count": 58
+  },
+  {
+    "id": 1002756507,
+    "title": "Grand Piano thương hiệu khác",
+    "handle": "grand-piano-thuong-hieu-khac",
+    "description": "",
+    "published_at": "2021-07-14T09:50:03+00:00",
+    "updated_at": "2025-03-05T07:23:51+00:00",
+    "image": null,
+    "products_count": 37
+  },
+  {
+    "id": 1002756496,
+    "title": "Grand Piano Kawai",
+    "handle": "grand-piano-kawai",
+    "description": null,
+    "published_at": "2021-07-14T09:48:50+00:00",
+    "updated_at": "2021-08-12T13:07:21+00:00",
+    "image": null,
+    "products_count": 41
+  },
+  {
+    "id": 1002756494,
+    "title": "Grand Piano Yamaha",
+    "handle": "grand-piano-yamaha",
+    "description": null,
+    "published_at": "2021-07-14T09:46:29+00:00",
+    "updated_at": "2021-08-10T04:31:33+00:00",
+    "image": null,
+    "products_count": 50
+  },
+  {
+    "id": 1002756486,
+    "title": "Đàn Piano",
+    "handle": "dan-piano",
+    "description": null,
+    "published_at": "2021-07-14T09:40:18+00:00",
+    "updated_at": "2021-08-12T13:04:21+00:00",
+    "image": null,
+    "products_count": 1463
+  },
+  {
+    "id": 1002756484,
+    "title": "Đàn Upright Piano",
+    "handle": "dan-upright-piano",
+    "description": null,
+    "published_at": "2021-07-14T09:38:38+00:00",
+    "updated_at": "2021-07-21T04:36:38+00:00",
+    "image": null,
+    "products_count": 654
+  },
+  {
+    "id": 1002745063,
+    "title": "Đàn Piano Điện",
+    "handle": "dan-piano-dien",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/piano-dien_61941c5addbd4460b26b41685fc813ca_grande.jpg\" alt=\"\"></p><p><strong>Đàn piano điện</strong> hay còn gọi là <strong>Digital piano</strong>, đây&nbsp;là&nbsp;nhạc cụ điện tử hiện đại thay thế cho&nbsp;piano cơ, mô phỏng lại âm thanh và được bổ sung nhiều chức năng khác để hỗ trợ tiện lợi cho việc học tập, giải trí. Đàn piano điện tiêu chuẩn sẽ có đủ 88 phím giống như đàn&nbsp;piano cơ. Với kiểu dáng nhỏ gọn, việc di chuyển <strong>đàn piano điện</strong> khá dễ dàng. Ở Việt Nam, để đầu tư mua sản phẩm đàn piano điện chỉ với chỉ phí ban đầu không quá lớn mà lại đa dạng mẫu để lựa chọn nên rất được người mới ưu tiên sử dụng để bắt đầu học tập.</p><p>Piano Hà Nội là đơn vị uy tín hàng đầu về nhập khẩu trực tiếp các sản phẩm <strong>đàn piano điện</strong> từ Nhật Bản. Với hàng nghìn mẫu có sẵn tại kho và hệ thống showroom, quý khách có thể ghé thăm trải nghiệm và lựa chọn.</p>",
+    "published_at": "2021-07-06T17:55:10+00:00",
+    "updated_at": "2023-10-09T09:05:58+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/piano-dien_12110c54d48c4447a871905daee3c83c.jpg",
+      "alt": null
+    },
+    "products_count": 647
+  },
+  {
+    "id": 1002745054,
+    "title": "ĐÀN ORGAN",
+    "handle": "dan-organ",
+    "description": "",
+    "published_at": "2021-07-06T17:48:27+00:00",
+    "updated_at": "2024-04-06T07:49:05+00:00",
+    "image": null,
+    "products_count": 87
+  },
+  {
+    "id": 1002745053,
+    "title": "ĐÀN GUITAR",
+    "handle": "dan-guitar",
+    "description": "<p style=\"text-align: center;\">&nbsp;<img alt=\"\" src=\"//file.hstatic.net/200000359259/file/banner-guitar-thegioiguitar_7d7e5b0d9dec4614b1e05406cfa2a519_grande.jpg\"></p><p><strong>Thế Giới Guitar</strong> thuộc hệ thống kinh doanh nhạc cụ của <strong>Piano Hà Nội</strong> chuyên cung cấp các sản phẩm guitar chất lượng với nhiều thương hiệu như Yamaha, Morris, Taylor, Rosen, Ba Đờn, Takamine, Martin,Fender,...<br>Tại đây, quý khách hàng có thể lựa chọn cho mình các sản phẩm dùng để bắt đầu học tập với mức chi phí thấp cho đến các sản phẩm cao cấp dùng để biểu diễn chuyên nghiệp,&nbsp;sản phẩm hiếm trên thị trường.</p><p><img height=\"16\" width=\"16\" alt=\"☎\" referrerpolicy=\"origin-when-cross-origin\" src=\"https://static.xx.fbcdn.net/images/emoji.php/v9/t22/1/16/260e.png\"> Hotline/Zalo Guitar: <strong><a href=\"tel:0969919586\">0969 919 586</a></strong></p><p><img height=\"16\" width=\"16\" alt=\"📺\" referrerpolicy=\"origin-when-cross-origin\" src=\"https://static.xx.fbcdn.net/images/emoji.php/v9/t87/1/16/1f4fa.png\">Kênh tiktok: <a rel=\"nofollow noopener\" role=\"link\" tabindex=\"0\" target=\"_blank\" href=\"https://www.tiktok.com/@thegioiguitar?fbclid=IwAR3IEMjhmXVduDQecBvP6a-_lB3VtAqXRfnuImvj3u4UnYQByty38UDes94\">https://www.tiktok.com/@thegioiguitar</a></p><p><img height=\"16\" width=\"16\" alt=\"🖥\" referrerpolicy=\"origin-when-cross-origin\" src=\"https://static.xx.fbcdn.net/images/emoji.php/v9/t81/1/16/1f5a5.png\"> Kênh Youtube: <a rel=\"nofollow noopener\" role=\"link\" tabindex=\"0\" target=\"_blank\" href=\"https://www.youtube.com/@thegioiguitar789?fbclid=IwAR2E9JUuYoOHOwp_rk7JarMM8lwszKp1DQwnQhWseDNaIWVKaa_piKppZm0\">https://www.youtube.com/@thegioiguitar789</a></p>",
+    "published_at": "2021-07-06T17:47:39+00:00",
+    "updated_at": "2023-05-19T07:53:18+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/banner-guitar-thegioiguitar_e67a100bb4854c26ad18923cba90d66a.jpg",
+      "alt": null
+    },
+    "products_count": 198
+  },
+  {
+    "id": 1002745051,
+    "title": "ĐÀN GRAND PIANO",
+    "handle": "dan-grand-piano",
+    "description": null,
+    "published_at": "2021-07-06T17:47:18+00:00",
+    "updated_at": "2021-08-12T13:10:12+00:00",
+    "image": null,
+    "products_count": 162
+  },
+  {
+    "id": 1002745044,
+    "title": "UPRIGHT PIANO KAWAI",
+    "handle": "upright-piano-kawai",
+    "description": null,
+    "published_at": "2021-07-06T17:42:05+00:00",
+    "updated_at": "2021-07-21T04:37:36+00:00",
+    "image": null,
+    "products_count": 126
+  },
+  {
+    "id": 1002745040,
+    "title": "Upright Piano Yamaha",
+    "handle": "upright-piano-yamaha",
+    "description": "<p style=\"text-align: center\"><img src=\"//file.hstatic.net/200000359259/file/upright-piano-yamaha_f40209728c9c4919be9f5b372eda4b02_grande.jpg\" alt=\"\"></p><p><strong>Upright Piano Yamaha</strong> hay còn gọi là piano cơ đứng thương hiệu Yamaha. Đây là dòng sản phẩm piano cơ được nhiều người tìm kiếm và lựa chọn nhất. Đối với đàn piano cơ thương hiệu Nhật Bản&nbsp;thì <strong>Upright Piano Yamaha</strong> là sản phẩm có mức độ nổi tiếng số 1, được người dùng tất cả các nước trên Thế Giới tin dùng.</p><p>Tùy vào không gian phòng đặt đàn quý khách hàng có thể lựa chọn kích thước đàn piano cơ&nbsp;phù hợp bởi&nbsp;<strong>Upright Piano Yamaha</strong> có 3 size phổ biến: size 1 (cao 1m21), size 2 (cao 1m27), size 3 (cao 1m31), thường có các dòng phổ thông được sản xuất số lượng lớn đó là U1, U2, U3</p><p>Đời đàn của <strong>Upright Piano Yamaha</strong> cũng khá đa dạng theo chuỗi như: series U, series YU, series HQ, series MX,...</p><p>Để cho mình sự lựa chọn tốt nhất, quý khách có thể liên hệ với Piano Hà Nội để gửi mẫu, báo giá và tư vấn Miễn Phí. Sản phẩm <strong>Upright Piano Yamaha</strong> được bảo hành 12 năm, tặng đầy đủ phụ kiện và vận chuyển toàn quốc</p><p>Piano Hà Nội tự hào là đơn vị nhập khẩu sản phẩm trực tiếp các loại&nbsp;sản phẩm piano từ Nhật Bản với tổng kho hơn 1000m2 và hệ thống showroom luôn sẵn hàng nhiều mẫu. Kính mới quý khách ghé thăm trải nghiệm và lựa chọn</p><p>&nbsp;</p>",
+    "published_at": "2021-07-06T17:40:50+00:00",
+    "updated_at": "2022-04-14T10:35:29+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/upright-piano-yamaha_93600d437e894ba98c81a9ae5518df30.jpg",
+      "alt": null
+    },
+    "products_count": 124
+  },
+  {
+    "id": 1002733190,
+    "title": "Đàn Piano cơ",
+    "handle": "dan-piano-co",
+    "description": "<p style=\"text-align: center\"><img alt=\"\" src=\"//file.hstatic.net/200000359259/file/dan-piano-co_2e6c44e07c0946649e4b5f061203d775_grande.jpg\"></p><p><strong>Đàn piano cơ</strong> hay còn gọi là <strong>Piano Acoustic</strong>&nbsp;là loại nhạc&nbsp;dùng hệ thống cấu tạo cơ học cho ra âm thanh tự nhiên, đem lại cảm xúc chân thực cho người chơi có nguồn gốc từ hàng trăm năm nay, không phải mô phỏng lại như đàn piano điện hiện nay nữa. <strong>Đàn piano cơ</strong> được chia làm đàn piano cơ đứng (Upright Piano) và đàn piano cơ nằm (Grand Piano) tùy vào không gian, mục đích sử dụng và nguồn tài chính đầu tư mà lựa chọn phù hợp với mỗi người.&nbsp;</p><p>Các&nbsp;thương hiệu&nbsp;<a target=\"_blank\" href=\"https://pianohanoi.com/blogs/news/khac-biet-dan-piano-dien-co\"><strong>đàn piano cơ</strong></a> được người dùng tìm kiếm nhiều nhất như: Yamaha, Kawai, Atlas, Diapason, Belton, Samick, Young Chang,...</p><p>Với tuổi thọ trung bình lên tới 100 năm, lựa chọn đàn piano cơ là một lợi thế rất lớn cho việc sử dụng lâu dài. Ngoài ra, còn là vật để trang trí nội thất trong gia đình khá sang trọng và nổi bật.</p><p>Piano Hà Nội tự hào là đơn vị nhập khẩu sản phẩm <strong>đàn piano cơ</strong> hàng đầu tại Việt Nam, khi quý khách mua sản phẩm đàn piano cơ sẽ được tặng đầy đủ phụ kiện và bảo hành 12 Năm.</p><p>Kính mời quý khách ghé thăm hệ thống showroom của Piano Hà Nội trải nghiệm và lựa chọn.</p>",
+    "published_at": "2021-06-29T13:24:22+00:00",
+    "updated_at": "2022-04-14T04:58:17+00:00",
+    "image": {
+      "src": "https://file.hstatic.net/200000359259/collection/dan-piano-co_2e68f21ac3bd4706967c50c02ec90b8d.jpg",
+      "alt": null
+    },
+    "products_count": 816
+  },
+  {
+    "id": 1002733189,
+    "title": "Keyboard Chuyên Dụng",
+    "handle": "pro-keyboards-kurzweil",
+    "description": "",
+    "published_at": "2021-06-29T13:23:35+00:00",
+    "updated_at": "2022-02-12T11:10:09+00:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 1002699968,
+    "title": "Sản phẩm nổi bật",
+    "handle": "hot-products",
+    "description": "",
+    "published_at": "2021-06-14T02:34:13+00:00",
+    "updated_at": "2023-10-04T23:01:04+00:00",
+    "image": null,
+    "products_count": 17
+  },
+  {
+    "id": 1002699967,
+    "title": "Sản phẩm khuyến mãi",
+    "handle": "onsale",
+    "description": null,
+    "published_at": "2021-06-14T02:34:13+00:00",
+    "updated_at": "2021-06-14T02:34:14+00:00",
+    "image": null,
+    "products_count": 0
+  }
+]

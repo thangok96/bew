@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://pianohanoi.com/pages/chinh-sach-bao-mat",
+    "slug": "chinh-sach-bao-mat",
+    "title": "Chính sách bảo mật &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\chinh-sach-bao-mat.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/chinh-sach-bao-mat-thong-tin",
+    "slug": "chinh-sach-bao-mat-thong-tin",
+    "title": "CHÍNH SÁCH BẢO MẬT THÔNG TIN &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\chinh-sach-bao-mat-thong-tin.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/chinh-sach-doi-tra",
+    "slug": "chinh-sach-doi-tra",
+    "title": "Chính sách đổi trả &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\chinh-sach-doi-tra.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/gioi-thieu",
+    "slug": "gioi-thieu",
+    "title": "Giới thiệu về Công ty Nhạc cụ Piano Hà Nội",
+    "local_file": "frontend\\pages\\gioi-thieu.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/ho-tro",
+    "slug": "ho-tro",
+    "title": "Hỗ trợ &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\ho-tro.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/dieu-khoan-dich-vu",
+    "slug": "dieu-khoan-dich-vu",
+    "title": "Điều khoản dịch vụ &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\dieu-khoan-dich-vu.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/frontpage",
+    "slug": "frontpage",
+    "title": "Trang chủ &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\frontpage.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/so-sanh",
+    "slug": "so-sanh",
+    "title": "So sánh &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\so-sanh.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/mua-hang-va-thanh-toan",
+    "slug": "mua-hang-va-thanh-toan",
+    "title": "Mua hàng và thanh toán &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\mua-hang-va-thanh-toan.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/bao-hanh-bao-tri-san-pham",
+    "slug": "bao-hanh-bao-tri-san-pham",
+    "title": "Bảo hành bảo trì sản phâm &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\bao-hanh-bao-tri-san-pham.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/dang-tin-mua",
+    "slug": "dang-tin-mua",
+    "title": "Đăng tin mua &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\dang-tin-mua.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/chinh-sach-bao-hanh-tai-piano-ha-noi",
+    "slug": "chinh-sach-bao-hanh-tai-piano-ha-noi",
+    "title": "CHÍNH SÁCH BẢO HÀNH TẠI PIANO HÀ NỘI &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\chinh-sach-bao-hanh-tai-piano-ha-noi.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/tai-sao-lai-lua-chon-mua-dan-piano-dien",
+    "slug": "tai-sao-lai-lua-chon-mua-dan-piano-dien",
+    "title": "Tại sao lại lựa chọn mua đàn piano điện? &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\tai-sao-lai-lua-chon-mua-dan-piano-dien.html"
+  },
+  {
+    "url": "https://pianohanoi.com/pages/lienhe",
+    "slug": "lienhe",
+    "title": "Liên Hệ &ndash; Piano Hà Nội",
+    "local_file": "frontend\\pages\\lienhe.html"
+  }
+]
