@@ -10,8 +10,9 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 echo ============================================================
-echo   PIANO MIEN BAC - KHOI CHAY WEB SERVER NOI BO
-echo   URL: http://localhost:3000
+echo   PIANO MIEN BAC - STOREFRONT & CMS ADMIN SERVER
+echo   Website: http://localhost:3000/
+echo   Admin:   http://localhost:3000/admin
 echo   Nhan Ctrl+C de dung server.
 echo ============================================================
 echo.

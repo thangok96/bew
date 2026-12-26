@@ -1,0 +1,520 @@
+/* ==========================================================================
+   PIANO MIỀN BẮC — SHARED UI COMPONENTS
+   Flat Rectangular Buttons, Product Cards, Breadcrumbs, Pagination, Filters
+   ========================================================================== */
+
+/* Buttons */
+.pmb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-none);
+  border: 1px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pmb-btn--primary {
+  background: var(--pmb-burgundy);
+  color: var(--pmb-text-inverse);
+  border-color: var(--pmb-burgundy);
+}
+
+.pmb-btn--primary:hover {
+  background: var(--pmb-burgundy-hover);
+  border-color: var(--pmb-burgundy-hover);
+  color: var(--pmb-text-inverse);
+}
+
+.pmb-btn--dark {
+  background: var(--pmb-nav-bg);
+  color: var(--pmb-text-inverse);
+  border-color: var(--pmb-nav-bg);
+}
+
+.pmb-btn--dark:hover {
+  background: var(--pmb-burgundy);
+  border-color: var(--pmb-burgundy);
+  color: var(--pmb-text-inverse);
+}
+
+.pmb-btn--outline {
+  background: transparent;
+  color: var(--pmb-text);
+  border-color: var(--pmb-text);
+}
+
+.pmb-btn--outline:hover {
+  background: var(--pmb-nav-bg);
+  color: var(--pmb-text-inverse);
+}
+
+.pmb-btn--ghost {
+  background: transparent;
+  color: var(--pmb-text);
+  border-color: var(--pmb-border-strong);
+}
+
+.pmb-btn--ghost:hover {
+  border-color: var(--pmb-burgundy);
+  color: var(--pmb-burgundy);
+}
+
+.pmb-btn--sm {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+
+.pmb-btn--full {
+  width: 100%;
+}
+
+/* Section Headings */
+.pmb-section {
+  padding: 60px 0;
+}
+
+.pmb-section--surface {
+  background: var(--pmb-surface-subtle);
+  border-top: 1px solid var(--pmb-border);
+  border-bottom: 1px solid var(--pmb-border);
+}
+
+.pmb-section--tight {
+  padding: 44px 0;
+}
+
+.pmb-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pmb-border);
+}
+
+.pmb-section-head--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 36px;
+}
+
+.pmb-section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pmb-burgundy);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.pmb-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pmb-text);
+  line-height: 1.2;
+}
+
+.pmb-section-more {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pmb-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pmb-section-more:hover {
+  color: var(--pmb-burgundy);
+}
+
+/* Breadcrumb */
+.pmb-breadcrumb {
+  background: var(--pmb-surface-subtle);
+  border-bottom: 1px solid var(--pmb-border);
+  padding: 13px 0;
+  font-size: 13px;
+  color: var(--pmb-muted);
+}
+
+.pmb-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pmb-breadcrumb__list a:hover {
+  color: var(--pmb-burgundy);
+}
+
+.pmb-breadcrumb__sep {
+  color: #BBBBBB;
+}
+
+.pmb-breadcrumb__current {
+  color: var(--pmb-text);
+  font-weight: 500;
+}
+
+/* Product Grid & Flat Architectural Product Card */
+.pmb-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 20px;
+}
+
+.pmb-product-grid--5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.pmb-product-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pmb-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--pmb-bg);
+  border: 1px solid var(--pmb-border);
+  transition: border-color var(--transition-fast);
+  position: relative;
+}
+
+.pmb-card:hover {
+  border-color: var(--pmb-text);
+}
+
+.pmb-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--pmb-surface);
+  overflow: hidden;
+}
+
+.pmb-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform var(--transition-slow);
+}
+
+.pmb-card:hover .pmb-card__media img {
+  transform: scale(1.03);
+}
+
+.pmb-card__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.pmb-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.pmb-badge--sale {
+  background: var(--pmb-burgundy);
+  color: #FFFFFF;
+}
+
+.pmb-badge--status {
+  background: var(--pmb-nav-bg);
+  color: #FFFFFF;
+}
+
+.pmb-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pmb-card__vendor {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pmb-muted);
+  margin-bottom: 5px;
+}
+
+.pmb-card__title {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--pmb-text);
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.pmb-card__title a:hover {
+  color: var(--pmb-burgundy);
+}
+
+.pmb-card__price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-bottom: 12px;
+}
+
+.pmb-card__price {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pmb-burgundy);
+}
+
+.pmb-card__price--contact {
+  color: var(--pmb-text);
+  font-size: 15px;
+}
+
+.pmb-card__compare-price {
+  font-size: 13px;
+  color: var(--pmb-muted-light);
+  text-decoration: line-through;
+}
+
+.pmb-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pmb-border);
+}
+
+.pmb-card__action-main {
+  flex: 1;
+  padding: 8px 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  border: 1px solid var(--pmb-nav-bg);
+  background: var(--pmb-nav-bg);
+  color: #FFFFFF;
+}
+
+.pmb-card__action-main:hover {
+  background: var(--pmb-burgundy);
+  border-color: var(--pmb-burgundy);
+  color: #FFFFFF;
+}
+
+.pmb-card__action-main--outline {
+  background: transparent;
+  color: var(--pmb-text);
+  border-color: var(--pmb-border-strong);
+}
+
+.pmb-card__action-main--outline:hover {
+  background: var(--pmb-nav-bg);
+  border-color: var(--pmb-nav-bg);
+  color: #FFFFFF;
+}
+
+.pmb-card__compare-btn {
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--pmb-border-strong);
+  color: var(--pmb-muted);
+  white-space: nowrap;
+}
+
+.pmb-card__compare-btn:hover,
+.pmb-card__compare-btn.checked {
+  border-color: var(--pmb-burgundy);
+  color: var(--pmb-burgundy);
+  background: #FAF2F3;
+}
+
+/* Pagination */
+.pmb-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 40px;
+}
+
+.pmb-page-node {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--pmb-border);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pmb-text);
+  background: var(--pmb-bg);
+}
+
+a.pmb-page-node:hover {
+  border-color: var(--pmb-text);
+  color: var(--pmb-burgundy);
+}
+
+.pmb-page-node.is-current {
+  background: var(--pmb-nav-bg);
+  border-color: var(--pmb-nav-bg);
+  color: #FFFFFF;
+}
+
+.pmb-page-node.is-ellipsis {
+  border-color: transparent;
+  min-width: 28px;
+}
+
+/* Editorial Blog Card */
+.pmb-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 24px;
+}
+
+.pmb-blog-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pmb-border);
+  background: var(--pmb-bg);
+}
+
+.pmb-blog-card:hover {
+  border-color: var(--pmb-text);
+}
+
+.pmb-blog-card__img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--pmb-surface);
+  overflow: hidden;
+}
+
+.pmb-blog-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.pmb-blog-card:hover .pmb-blog-card__img img {
+  transform: scale(1.03);
+}
+
+.pmb-blog-card__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pmb-blog-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--pmb-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pmb-blog-card__cat {
+  color: var(--pmb-burgundy);
+  font-weight: 600;
+}
+
+.pmb-blog-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--pmb-text);
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pmb-blog-card__title a:hover {
+  color: var(--pmb-burgundy);
+}
+
+.pmb-blog-card__excerpt {
+  font-size: 13.5px;
+  color: var(--pmb-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Toast Notification */
+.pmb-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--pmb-nav-bg);
+  color: #FFFFFF;
+  padding: 12px 24px;
+  font-size: 14px;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  border-left: 3px solid var(--pmb-burgundy);
+}
+
+.pmb-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

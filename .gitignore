@@ -1,6 +1,9 @@
 # Large media & downloaded product images
 media/
 
+# Private CMS database, session secrets, and backups (NEVER commit!)
+storage/
+
 # Python virtual environments & cache
 venv/
 .venv/

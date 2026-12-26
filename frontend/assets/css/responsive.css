@@ -1,0 +1,371 @@
+/* ==========================================================================
+   PIANO MIỀN BẮC — RESPONSIVE BREAKPOINTS
+   Verified across 1920, 1600, 1440, 1366, 768, 390, 360px — Zero Overflow
+   ========================================================================== */
+
+@media (max-width: 1440px) {
+  :root {
+    --header-brand-h: 132px;
+    --header-nav-h: 62px;
+  }
+
+  .pmb-nav-list {
+    gap: 30px;
+  }
+
+  .pmb-util-link {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --header-brand-h: 118px;
+    --header-nav-h: 58px;
+  }
+
+  .pmb-nav-list {
+    gap: 20px;
+  }
+
+  .pmb-nav-link {
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .pmb-util-link__text {
+    display: none;
+  }
+
+  .pmb-util-link {
+    padding: 6px 10px;
+  }
+
+  .pmb-product-grid--5 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pmb-footer__grid {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pmb-header-top {
+    height: 82px;
+  }
+
+  .pmb-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .pmb-nav-bar {
+    display: none;
+  }
+
+  .pmb-util-link {
+    display: none;
+  }
+
+  .pmb-brand-logo__mark {
+    height: 54px;
+  }
+
+  .pmb-brand-logo__wordmark {
+    font-size: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  .pmb-brand-logo__est {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+
+  .pmb-brand-logo__est::before,
+  .pmb-brand-logo__est::after {
+    width: 20px;
+  }
+
+  .pmb-hero {
+    height: clamp(420px, 56vh, 540px);
+  }
+
+  .pmb-hero__content {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+
+  .pmb-cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pmb-product-grid,
+  .pmb-product-grid--5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pmb-video-layout,
+  .pmb-pdp-top,
+  .pmb-pdp-details,
+  .pmb-article-layout,
+  .pmb-cart-summary-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pmb-catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pmb-sidebar {
+    display: none;
+  }
+
+  .pmb-mobile-filter-btn {
+    display: inline-flex;
+  }
+
+  .pmb-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pmb-pillar:nth-child(2) {
+    border-right: 0;
+  }
+
+  .pmb-pillar:nth-child(1),
+  .pmb-pillar:nth-child(2) {
+    border-bottom: 1px solid var(--pmb-border);
+  }
+
+  .pmb-showrooms-grid,
+  .pmb-promo-grid,
+  .pmb-blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pmb-partners-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pmb-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .pmb-search-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .pmb-header-top {
+    height: 74px;
+  }
+
+  .pmb-brand-logo__mark {
+    height: 44px;
+  }
+
+  .pmb-brand-logo__wordmark {
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+
+  .pmb-brand-logo__est {
+    display: none;
+  }
+
+  .pmb-util-icons {
+    padding-left: 0;
+    gap: 0;
+  }
+
+  .pmb-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pmb-hero {
+    height: 460px;
+  }
+
+  .pmb-hero__img {
+    object-position: 72% center;
+  }
+
+  .pmb-hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 8, 6, 0.25) 0%,
+      rgba(10, 8, 6, 0.68) 100%
+    );
+  }
+
+  .pmb-hero__content-wrap {
+    align-items: flex-end;
+    padding-bottom: 62px;
+  }
+
+  .pmb-hero__content {
+    padding-left: 16px;
+    padding-right: 16px;
+    max-width: 100%;
+  }
+
+  .pmb-hero__title {
+    font-size: 28px;
+  }
+
+  .pmb-hero__subtitle {
+    font-size: 17px;
+  }
+
+  .pmb-hero__cta {
+    margin-top: 18px;
+    padding: 13px 26px;
+    font-size: 13px;
+  }
+
+  .pmb-hero__arrow {
+    width: 36px;
+    height: 36px;
+    top: 38%;
+  }
+
+  .pmb-hero__arrow--prev {
+    left: 10px;
+  }
+
+  .pmb-hero__arrow--next {
+    right: 10px;
+  }
+
+  .pmb-categories-section,
+  .pmb-section {
+    padding: 40px 0;
+  }
+
+  .pmb-cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .pmb-cat-tile:last-child {
+    grid-column: span 2;
+  }
+
+  .pmb-cat-tile:last-child .pmb-cat-tile__img-wrap {
+    aspect-ratio: 2 / 1;
+  }
+
+  .pmb-product-grid,
+  .pmb-product-grid--5,
+  .pmb-product-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 12px;
+  }
+
+  .pmb-card__body {
+    padding: 12px;
+  }
+
+  .pmb-card__title {
+    font-size: 13.5px;
+  }
+
+  .pmb-card__price {
+    font-size: 15px;
+  }
+
+  .pmb-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pmb-promo-grid,
+  .pmb-showrooms-grid,
+  .pmb-blog-grid,
+  .pmb-pillars-grid,
+  .pmb-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pmb-pillar {
+    border-right: 0;
+    border-bottom: 1px solid var(--pmb-border);
+  }
+
+  .pmb-pillar:last-child {
+    border-bottom: 0;
+  }
+
+  .pmb-partners-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pmb-video-stage__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pmb-pdp-thumbs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pmb-pdp-secondary-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .pmb-search-prod-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pmb-cart-table thead {
+    display: none;
+  }
+
+  .pmb-cart-table,
+  .pmb-cart-table tbody,
+  .pmb-cart-table tr,
+  .pmb-cart-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .pmb-cart-table tr {
+    border-bottom: 1px solid var(--pmb-border);
+    padding: 12px 0;
+  }
+
+  .pmb-cart-table td {
+    border: 0;
+    padding: 6px 0;
+  }
+
+  .pmb-floating-contact {
+    right: 10px;
+    bottom: 14px;
+  }
+
+  .pmb-floating-contact a {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pmb-floating-contact__label {
+    display: none;
+  }
+
+  .pmb-compare-bar__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}

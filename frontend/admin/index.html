@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quản trị CMS — Piano Miền Bắc</title>
+  <link rel="shortcut icon" href="/assets/images/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="/assets/css/fonts-local.css" />
+  <link rel="stylesheet" href="/admin-assets/admin.css" />
+</head>
+<body class="adm-body">
+  <div id="adminRoot">
+    <div class="adm-boot-screen">Đang tải hệ thống quản trị Piano Miền Bắc...</div>
+  </div>
+
+  <!-- Global Modals & Overlays -->
+  <div id="admModalBackdrop" class="adm-modal-backdrop" hidden></div>
+  <div id="admModalHost" class="adm-modal-host" hidden></div>
+  <div id="admToastHost" class="adm-toast-host" aria-live="polite"></div>
+
+  <script src="/admin-assets/admin-core.js"></script>
+  <script src="/admin-assets/admin-catalog.js"></script>
+  <script src="/admin-assets/admin-website.js"></script>
+  <script src="/admin-assets/admin-global-media.js"></script>
+  <script src="/admin-assets/admin-commerce.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.PMBAdmin && typeof window.PMBAdmin.boot === "function") {
+        window.PMBAdmin.boot();
+      }
+    });
+  </script>
+</body>
+</html>

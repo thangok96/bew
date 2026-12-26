@@ -8,8 +8,9 @@ if (-not (Test-Path $pythonExe)) {
 }
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  PIANO MIỀN BẮC - KHỞI CHẠY WEB SERVER NỘI BỘ" -ForegroundColor Green
-Write-Host "  URL: http://localhost:3000" -ForegroundColor Yellow
+Write-Host "  PIANO MIỀN BẮC - STOREFRONT & CMS ADMIN SERVER" -ForegroundColor Green
+Write-Host "  Website: http://localhost:3000/" -ForegroundColor Yellow
+Write-Host "  Admin:   http://localhost:3000/admin" -ForegroundColor Yellow
 Write-Host "  Nhấn Ctrl+C để dừng server." -ForegroundColor Gray
 Write-Host "============================================================" -ForegroundColor Cyan
 
