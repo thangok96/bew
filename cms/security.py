@@ -10,6 +10,7 @@ import hashlib
 import hmac
 import ipaddress
 import json
+import os
 import pathlib
 import re
 import secrets
@@ -200,6 +201,12 @@ def ensure_system_roles(conn) -> None:
 
 
 def get_or_create_session_secret() -> str:
+    env_sec = os.environ.get("PMB_SESSION_SECRET", "").strip()
+    if len(env_sec) >= 32:
+        return env_sec
+    turso_tok = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
+    if turso_tok and (os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV")):
+        return hashlib.sha256(f"pmb-vercel:{turso_tok}".encode("utf-8")).hexdigest()
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     secret_file = STORAGE_DIR / ".session_secret"
     if secret_file.exists():

@@ -16,11 +16,11 @@ import zipfile
 from typing import Any, Optional
 
 from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from PIL import Image
 from pydantic import BaseModel
 
-from cms.db import ROOT_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
+from cms.db import MEDIA_CDN_BASE_URL, ROOT_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
 from cms.global_media import (
     delete_global_media,
     get_global_media_stats,
@@ -601,8 +601,14 @@ async def serve_global_thumbnail(media_id: int, request: Request, size: int = Qu
     require_admin(request, "dashboard.view")
     try:
         fp, mime = get_or_build_thumbnail(media_id, size=size)
-        return FileResponse(str(fp), media_type=mime, headers={"Cache-Control": "private, max-age=3600"})
+        return FileResponse(str(fp), media_type=mime, headers={"Cache-Control": "no-cache, must-revalidate"})
     except FileNotFoundError:
+        if MEDIA_CDN_BASE_URL:
+            with db_session() as conn:
+                row = conn.execute("SELECT canonical_url FROM global_media_items WHERE id = ?", (media_id,)).fetchone()
+                if row and str(row["canonical_url"] or "").startswith("/media/"):
+                    cdn_url = f"{MEDIA_CDN_BASE_URL}/{row['canonical_url'][len('/media/'):].lstrip('/')}"
+                    return RedirectResponse(url=cdn_url, status_code=302, headers={"Cache-Control": "public, max-age=86400"})
         no_img = ROOT_DIR / "frontend" / "assets" / "images" / "no-image.png"
         if no_img.exists():
             return FileResponse(str(no_img), media_type="image/png")

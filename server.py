@@ -10,6 +10,7 @@ Single Source of Truth: SQLite (`storage/pmb_cms.db`), never exposed publicly.
 from __future__ import annotations
 
 import html
+import json
 import math
 import os
 import pathlib
@@ -24,7 +25,15 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 
 import ui_shell
-from cms.db import DB_PATH, db_session, run_migrations
+from cms.db import (
+    DB_PATH,
+    IS_VERCEL,
+    MEDIA_CDN_BASE_URL,
+    USE_TURSO,
+    db_session,
+    run_migrations,
+    utc_now_iso,
+)
 from cms.migrate_data import run_full_migration
 from cms.router_auth import router as auth_router
 from cms.router_catalog import router as catalog_router
@@ -45,11 +54,12 @@ ASSETS_DIR = FRONTEND_DIR / "assets"
 ADMIN_UI_DIR = FRONTEND_DIR / "admin"
 MEDIA_DIR = ROOT / "media"
 
-# Ensure database schema + initial idempotent import on first boot
-run_migrations()
-with db_session() as _boot_conn:
-    if _boot_conn.execute("SELECT COUNT(*) FROM products").fetchone()[0] == 0:
-        run_full_migration(create_pre_backup=False)
+# Ensure database schema + initial idempotent import on local SQLite boot
+if not USE_TURSO:
+    run_migrations()
+    with db_session() as _boot_conn:
+        if _boot_conn.execute("SELECT COUNT(*) FROM products").fetchone()[0] == 0:
+            run_full_migration(create_pre_backup=False)
 
 store = cms_store
 store.reload()
@@ -58,8 +68,20 @@ app = FastAPI(title="Piano Miền Bắc — Storefront & CMS Admin")
 
 # Public static mounts (NOTE: `storage/` is NEVER mounted publicly!)
 app.mount("/assets", StaticFiles(directory=str(ASSETS_DIR)), name="assets")
-if MEDIA_DIR.exists():
+if MEDIA_DIR.exists() and any(MEDIA_DIR.iterdir()):
     app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
+else:
+    @app.get("/media/{file_path:path}")
+    async def media_cdn_fallback(file_path: str):
+        clean_p = file_path.lstrip("/")
+        if clean_p.startswith(("uploads/", "originals/")):
+            local_tmp = pathlib.Path("/tmp/pmb_storage") / clean_p
+            if local_tmp.exists() and local_tmp.is_file():
+                return FileResponse(str(local_tmp))
+        if MEDIA_CDN_BASE_URL:
+            target = f"{MEDIA_CDN_BASE_URL}/{clean_p}"
+            return RedirectResponse(url=target, status_code=302, headers={"Cache-Control": "public, max-age=86400"})
+        raise HTTPException(status_code=404, detail="Media file not found")
 if ADMIN_UI_DIR.exists():
     app.mount("/admin-assets", StaticFiles(directory=str(ADMIN_UI_DIR)), name="admin-assets")
 
@@ -449,6 +471,7 @@ async def api_product_detail(handle: str):
     p = store.products_by_handle.get(handle)
     if not p:
         raise HTTPException(status_code=404, detail="Product not found")
+    body_raw = store.ensure_product_body(p)
     safe_variants = [
         {k: v for k, v in vd.items() if k != "cost_price_vnd"}
         for vd in (p.get("variants") or [])
@@ -464,7 +487,7 @@ async def api_product_detail(handle: str):
         "price_formatted": format_vnd(p["_price_vnd"]),
         "featured_image": p["_featured_image"],
         "images": p["_local_images"],
-        "body_html": store.clean_rich_html(p.get("body_html") or "", handle),
+        "body_html": store.clean_rich_html(body_raw, handle),
         "specs": p.get("_specs") or {},
         "variants": safe_variants,
         "tags": p["_tags_list"],
@@ -499,6 +522,7 @@ async def api_blog_detail(slug: str, category: Optional[str] = None):
     b = store.blogs_by_cat_slug.get((category, slug)) if category else store.blogs_by_slug.get(slug)
     if not b:
         raise HTTPException(status_code=404, detail="Blog post not found")
+    store.ensure_blog_body(b)
     return {k: b[k] for k in ("slug", "category", "title", "published_at", "author", "excerpt", "content_html", "images") if k in b}
 
 
@@ -537,10 +561,69 @@ async def api_search(q: str = Query("")):
 # ---------------------------------------------------------------------------
 # Shopping Cart (/cart*) — Live SQLite Prices + Active Promotions/Coupons
 # ---------------------------------------------------------------------------
+_CART_TABLE_READY = False
+
+
+def _ensure_cart_table(conn) -> None:
+    global _CART_TABLE_READY
+    if _CART_TABLE_READY:
+        return
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS storefront_carts (
+            sid TEXT PRIMARY KEY,
+            items_json TEXT NOT NULL DEFAULT '{}',
+            promo_code TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+    _CART_TABLE_READY = True
+
+
 def _get_cart_dict(request: Request) -> tuple[str, dict[int, int]]:
     sid = request.cookies.get("pmb_sid") or uuid.uuid4().hex
+    if sid in store.carts:
+        return sid, store.carts[sid]
+    if USE_TURSO:
+        try:
+            with db_session() as conn:
+                _ensure_cart_table(conn)
+                row = conn.execute("SELECT items_json, promo_code FROM storefront_carts WHERE sid = ?", (sid,)).fetchone()
+                if row:
+                    raw = json.loads(row["items_json"] or "{}")
+                    parsed = {int(k): int(v) for k, v in raw.items() if int(v) > 0}
+                    store.carts[sid] = parsed
+                    if row["promo_code"]:
+                        store.cart_promos[sid] = row["promo_code"]
+                    return sid, parsed
+        except Exception:
+            pass
     cart = store.carts.setdefault(sid, {})
     return sid, cart
+
+
+def _save_cart_dict(sid: str, cart: dict[int, int]) -> None:
+    if not USE_TURSO:
+        return
+    try:
+        promo = store.cart_promos.get(sid, "")
+        payload_json = json.dumps({str(k): int(v) for k, v in cart.items() if int(v) > 0})
+        with db_session() as conn:
+            _ensure_cart_table(conn)
+            conn.execute(
+                """
+                INSERT INTO storefront_carts (sid, items_json, promo_code, updated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(sid) DO UPDATE SET
+                    items_json = excluded.items_json,
+                    promo_code = excluded.promo_code,
+                    updated_at = excluded.updated_at
+                """,
+                (sid, payload_json, promo, utc_now_iso()),
+            )
+    except Exception:
+        pass
 
 
 def _build_cart_payload(sid: str, cart: dict[int, int]) -> dict:
@@ -629,6 +712,7 @@ async def cart_add(request: Request, id: Optional[int] = Form(None), quantity: i
             pass
     if id is not None and id in store.variants_by_id:
         cart[id] = cart.get(id, 0) + max(1, quantity)
+        _save_cart_dict(sid, cart)
         p, v = store.variants_by_id[id]
         item_payload = {
             "id": id,
@@ -678,6 +762,7 @@ async def cart_update(request: Request):
                 cart.pop(vid, None)
             else:
                 cart[vid] = q_val
+    _save_cart_dict(sid, cart)
     resp = JSONResponse(_build_cart_payload(sid, cart))
     resp.set_cookie("pmb_sid", sid, httponly=True, samesite="lax")
     return resp
@@ -688,6 +773,7 @@ async def cart_clear(request: Request):
     sid, cart = _get_cart_dict(request)
     cart.clear()
     store.cart_promos.pop(sid, None)
+    _save_cart_dict(sid, cart)
     resp = JSONResponse(_build_cart_payload(sid, cart))
     resp.set_cookie("pmb_sid", sid, httponly=True, samesite="lax")
     return resp
@@ -886,6 +972,7 @@ async def product_detail_or_json(handle_ext: str):
     p = store.products_by_handle.get(clean_handle)
     if not p:
         raise HTTPException(status_code=404, detail="Product not found")
+    store.ensure_product_body(p)
     return HTMLResponse(ui_shell.render_pdp_view(p, store, build_haravan_product_json))
 
 
@@ -972,7 +1059,8 @@ async def blogs_root():
 
 
 def _render_blog_article(blog_rec: dict) -> HTMLResponse:
-    cleaned_body = store.clean_rich_html(blog_rec.get("content_html") or "")
+    content = store.ensure_blog_body(blog_rec)
+    cleaned_body = store.clean_rich_html(content)
     cat = blog_rec.get("category") or "news"
     related = [b for b in store.blogs_by_category.get(cat, store.blogs) if b.get("slug") != blog_rec.get("slug")][:8]
     return HTMLResponse(ui_shell.render_blog_article_view(blog_rec, cleaned_body, related))

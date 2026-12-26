@@ -1,0 +1,25 @@
+# Large media & private SQLite DB stay off Vercel (served via external CDN + Turso DB)
+media/
+storage/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.git/
+
+# Redundant offline static blog HTMLs & large raw JSON/CSV exports (already inside Turso DB)
+frontend/blogs/
+data/*.csv
+data/blogs.json
+data/products.json
+data/collections.json
+data/pages.json
+data/sitemaps/
+
+# Local scripts / temp
+*.log
+*.zip
+*.ps1
+.env
+.env.local

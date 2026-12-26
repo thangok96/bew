@@ -21,7 +21,7 @@ from typing import Any, Optional
 
 from bs4 import BeautifulSoup, Comment, Doctype, NavigableString
 
-from cms.db import ROOT_DIR, db_session, parse_json_col, rows_to_list, utc_now_iso
+from cms.db import ROOT_DIR, USE_TURSO, db_session, parse_json_col, rows_to_list, utc_now_iso
 from cms.migrate_data import (
     DEFAULT_SITE_SETTINGS,
     DEFAULT_THEME_SETTINGS,
@@ -106,6 +106,36 @@ class StoreBridge:
 
     def resolve_image_url(self, src: Any, handle: Optional[str] = None) -> str:
         return self.resolver.resolve(src, handle)
+
+    def ensure_product_body(self, p: dict[str, Any] | None) -> str:
+        if not p:
+            return ""
+        if not p.get("_lazy_body"):
+            return p.get("body_html") or ""
+        try:
+            with db_session() as conn:
+                row = conn.execute("SELECT body_html FROM products WHERE id = ?", (int(p["id"]),)).fetchone()
+                body = (row["body_html"] if row else "") or ""
+        except Exception:
+            body = ""
+        p["body_html"] = body
+        p["_lazy_body"] = False
+        return body
+
+    def ensure_blog_body(self, b: dict[str, Any] | None) -> str:
+        if not b:
+            return ""
+        if not b.get("_lazy_body"):
+            return b.get("content_html") or ""
+        try:
+            with db_session() as conn:
+                row = conn.execute("SELECT content_html FROM articles WHERE id = ?", (int(b["id"]),)).fetchone()
+                content = (row["content_html"] if row else "") or ""
+        except Exception:
+            content = ""
+        b["content_html"] = content
+        b["_lazy_body"] = False
+        return content
 
     def clean_rich_html(self, raw_html: str, handle: Optional[str] = None) -> str:
         if not raw_html:
@@ -215,12 +245,26 @@ class StoreBridge:
                     for r in conn.execute("SELECT source_path, target_path, status_code FROM redirects").fetchall()
                 }
 
-                # 9. Published Products + Variants
+                # 9. Published Products + Variants (defer heavy body_html when running on remote Turso)
+                prod_cols = (
+                    "id, handle, title, model, sku, vendor, brand_id, product_type, primary_collection_id, "
+                    "condition, short_description, specs_json, origin, color, dimensions, weight, warranty, "
+                    "featured_image, images_json, video_url, tags_json, options_json, price_vnd, "
+                    "compare_at_price_vnd, sale_price_vnd, cost_price_vnd, is_contact_price, is_featured, "
+                    "status, is_deleted, seo_title, seo_description, canonical_url, og_title, og_description, "
+                    "og_image, noindex, sort_order, created_at, updated_at"
+                    if USE_TURSO
+                    else "*"
+                )
                 prod_rows = rows_to_list(
                     conn.execute(
-                        "SELECT * FROM products WHERE is_deleted = 0 AND status = 'published' ORDER BY sort_order ASC, id DESC"
+                        f"SELECT {prod_cols} FROM products WHERE is_deleted = 0 AND status = 'published' ORDER BY sort_order ASC, id DESC"
                     ).fetchall()
                 )
+                if USE_TURSO:
+                    for _pr in prod_rows:
+                        _pr["body_html"] = ""
+                        _pr["_lazy_body"] = True
                 var_rows = rows_to_list(
                     conn.execute("SELECT * FROM product_variants ORDER BY product_id ASC, position ASC, id ASC").fetchall()
                 )
@@ -361,10 +405,18 @@ class StoreBridge:
 
                 # 10. Published Articles (including scheduled articles whose time has passed)
                 now_iso = utc_now_iso()
+                art_cols = (
+                    "id, slug, category, title, author, excerpt, featured_image, images_json, "
+                    "related_product_ids_json, status, published_at, scheduled_at, is_deleted, "
+                    "seo_title, seo_description, canonical_url, og_title, og_description, og_image, "
+                    "noindex, created_at, updated_at"
+                    if USE_TURSO
+                    else "*"
+                )
                 art_rows = rows_to_list(
                     conn.execute(
-                        """
-                        SELECT * FROM articles
+                        f"""
+                        SELECT {art_cols} FROM articles
                         WHERE is_deleted = 0
                           AND (status = 'published' OR (status = 'scheduled' AND scheduled_at IS NOT NULL AND scheduled_at <= ?))
                         ORDER BY id ASC
@@ -372,6 +424,10 @@ class StoreBridge:
                         (now_iso,),
                     ).fetchall()
                 )
+                if USE_TURSO:
+                    for _ar in art_rows:
+                        _ar["content_html"] = ""
+                        _ar["_lazy_body"] = True
                 blogs_by_slug: dict[str, dict[str, Any]] = {}
                 blogs_by_cat_slug: dict[tuple[str, str], dict[str, Any]] = {}
                 blogs_by_cat: dict[str, list[dict[str, Any]]] = {}

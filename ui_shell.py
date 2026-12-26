@@ -330,8 +330,10 @@ BLOG_CATEGORY_TITLES = {
 }
 
 # Clean monochrome 1.5px SVG icons
-ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.2"/></svg>'
-ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.2"/></svg>'
+ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+ICON_ZALO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9 9.2h6l-6 5.6h6"/></svg>'
+ICON_MESSENGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C6.48 2.5 2 6.6 2 11.65c0 2.86 1.43 5.41 3.67 7.09V22l3.35-1.84c.93.26 1.93.4 2.98.4 5.52 0 10-4.1 10-9.15S17.52 2.5 12 2.5z"/><polyline points="7.5 13.8 11 10 13 12 16.5 9.8 13 13.6 11 11.6 7.5 13.8"/></svg>'
 ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>'
 ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6 7.5-6s7.5 2.2 7.5 6"/></svg>'
 ICON_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
@@ -690,10 +692,18 @@ def render_footer() -> str:
     legal_info = str(settings.get("legal_info") or "").strip()
     copyright_txt = str(settings.get("copyright") or f"© {biz_name}. Toàn bộ dữ liệu sản phẩm & bài viết thuộc quyền sở hữu của {biz_name}.")
     fb_url = str(settings.get("facebook_url") or "").strip()
+    if fb_url == "https://www.facebook.com/":
+        fb_url = "https://www.facebook.com/Showroom-Piano-H%C3%A0-N%E1%BB%99i-164105350463696/"
     yt_url = str(settings.get("youtube_url") or "").strip()
+    if yt_url == "https://www.youtube.com/":
+        yt_url = "https://www.youtube.com/channel/UCFveTifqlqyja_Ar6tm4OEg"
     tt_url = str(settings.get("tiktok_url") or "").strip()
-    zalo_url = str(settings.get("zalo_url") or (f"https://zalo.me/{hotline_tel}" if hotline_tel else "")).strip()
+    if tt_url == "https://www.tiktok.com/":
+        tt_url = "https://www.tiktok.com/@piano.hanoi"
+    zalo_url = str(settings.get("zalo_url") or (f"https://zalo.me/{hotline_tel}" if hotline_tel else "https://zalo.me/71120546877843595")).strip()
     msg_url = str(settings.get("messenger_url") or "").strip()
+    if msg_url == "https://m.me/":
+        msg_url = "https://m.me/164105350463696"
     floating_on = settings.get("floating_contact_enabled", True)
 
     showrooms = (cstore.showrooms if cstore and cstore.showrooms else [])
@@ -743,7 +753,7 @@ def render_footer() -> str:
 
     msg_floating_html = (
         f'\n  <a href="{html.escape(msg_url)}" target="_blank" rel="noopener noreferrer" aria-label="Chat Messenger">\n'
-        f'    <span style="font-family:var(--font-display);font-size:11px;font-weight:700;">MSG</span>\n'
+        f'    {ICON_MESSENGER}\n'
         f'    <span class="pmb-floating-contact__label">Chat Messenger</span>\n  </a>'
         if msg_url else ""
     )
@@ -754,7 +764,7 @@ def render_footer() -> str:
     <span class="pmb-floating-contact__label">Hotline: {html.escape(hotline)}</span>
   </a>
   <a href="{html.escape(zalo_url)}" target="_blank" rel="noopener noreferrer" aria-label="Kết nối qua Zalo">
-    <span style="font-family:var(--font-display);font-size:12px;font-weight:700;">Zalo</span>
+    {ICON_ZALO}
     <span class="pmb-floating-contact__label">Tư vấn qua Zalo</span>
   </a>{msg_floating_html}
   <a href="{html.escape(first_map)}" target="_blank" rel="noopener noreferrer" aria-label="Chỉ đường Showroom">

@@ -26,7 +26,7 @@ from PIL import Image
 from pydantic import BaseModel, Field
 
 from cms.backup_service import create_backup
-from cms.db import ROOT_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
+from cms.db import IS_VERCEL, ROOT_DIR, STORAGE_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
 from cms.migrate_data import DEFAULT_HOMEPAGE_SECTIONS, DEFAULT_THEME_SETTINGS, slugify
 from cms.security import (
     ensure_within_dir,
@@ -43,8 +43,8 @@ from cms.store_bridge import cms_store
 
 router = APIRouter(prefix="/api/admin", tags=["admin-content"])
 
-MEDIA_UPLOADS_DIR = ROOT_DIR / "media" / "uploads"
-MEDIA_ORIGINALS_DIR = ROOT_DIR / "media" / "originals"
+MEDIA_UPLOADS_DIR = (STORAGE_DIR / "uploads") if IS_VERCEL else (ROOT_DIR / "media" / "uploads")
+MEDIA_ORIGINALS_DIR = (STORAGE_DIR / "originals") if IS_VERCEL else (ROOT_DIR / "media" / "originals")
 
 
 def _find_media_usages(conn, url: str) -> list[dict[str, str]]:

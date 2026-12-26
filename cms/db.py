@@ -10,12 +10,38 @@ from __future__ import annotations
 import contextlib
 import datetime
 import json
+import os
 import pathlib
 import sqlite3
 from typing import Any, Iterator
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
-STORAGE_DIR = ROOT_DIR / "storage"
+
+
+def _load_dotenv_file(path: pathlib.Path) -> None:
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
+_load_dotenv_file(ROOT_DIR / ".env.local")
+_load_dotenv_file(ROOT_DIR / ".env")
+
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
+TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
+USE_TURSO = bool(TURSO_DATABASE_URL and TURSO_AUTH_TOKEN)
+MEDIA_CDN_BASE_URL = os.environ.get("MEDIA_CDN_BASE_URL", "").strip().rstrip("/")
+
+STORAGE_DIR = pathlib.Path("/tmp/pmb_storage") if IS_VERCEL else (ROOT_DIR / "storage")
 BACKUPS_DIR = STORAGE_DIR / "backups"
 MEDIA_TRASH_DIR = STORAGE_DIR / "media_trash"
 MEDIA_THUMBS_DIR = STORAGE_DIR / "media_thumbs"
@@ -31,12 +57,22 @@ def ensure_storage_dirs() -> None:
     BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
     MEDIA_TRASH_DIR.mkdir(parents=True, exist_ok=True)
     MEDIA_THUMBS_DIR.mkdir(parents=True, exist_ok=True)
-    (ROOT_DIR / "media" / "uploads").mkdir(parents=True, exist_ok=True)
-    (ROOT_DIR / "media" / "originals").mkdir(parents=True, exist_ok=True)
+    if not IS_VERCEL:
+        (ROOT_DIR / "media" / "uploads").mkdir(parents=True, exist_ok=True)
+        (ROOT_DIR / "media" / "originals").mkdir(parents=True, exist_ok=True)
+    else:
+        (STORAGE_DIR / "uploads").mkdir(parents=True, exist_ok=True)
+        (STORAGE_DIR / "originals").mkdir(parents=True, exist_ok=True)
 
 
-def get_connection(db_path: pathlib.Path | None = None) -> sqlite3.Connection:
+def get_connection(db_path: pathlib.Path | None = None):
     ensure_storage_dirs()
+    if USE_TURSO and db_path is None:
+        from cms.turso_driver import TursoConnection
+
+        conn = TursoConnection(TURSO_DATABASE_URL, TURSO_AUTH_TOKEN)
+        conn.execute("PRAGMA foreign_keys = ON;")
+        return conn
     path = db_path or DB_PATH
     conn = sqlite3.connect(str(path), timeout=30.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row

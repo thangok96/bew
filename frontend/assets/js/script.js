@@ -176,7 +176,7 @@ $(document).ready(function() {
 	};
 });
 
-window.pianohanoi = { 
+window.pianomienbac = { 
 	init: function(){
 		this.global();
 		this.slider_orther();
@@ -953,7 +953,7 @@ window.pianohanoi = {
 	}
 }
 $(window).load(() =>{
-	window.pianohanoi.init();
+	window.pianomienbac.init();
 })
 $(document).ready(() =>{
 	$(".add-height-img p img").attr('width','600').attr('height','600').addClass('dt-width-auto');

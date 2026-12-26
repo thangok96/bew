@@ -42,12 +42,16 @@ URL_TOKEN_RE = re.compile(
     r"(https?://(?:(?!Piano\s+H[àa]\s+N[ộo]i|PIANO\s+H[ÀA]\s+N[ỘO]I|piano\s+h[àa]\s+n[ộo]i)\S)+)",
     flags=re.I,
 )
-RE_UPPER_BRAND = re.compile(r"PIANO\s+H[ÀA]\s+N[ỘO]I")
-RE_TITLE_BRAND = re.compile(r"Piano\s+H[àa]\s+N[ộo]i|Piano\s+h[àa]\s+N[ộo]i|piano\s+H[àa]\s+N[ộo]i|H[ÀA]\s+N[ỘO]I\s+PIANO")
-RE_MID_LOWER_BRAND = re.compile(r"Piano\s+h[àa]\s+n[ộo]i")
-RE_LOWER_BRAND = re.compile(r"piano\s+h[àa]\s+n[ộo]i")
+RE_UPPER_BRAND = re.compile(r"PIANO\s*H[ÀA]\s*N[ỘO]I")
+RE_TITLE_BRAND = re.compile(r"Piano\s*H[àa]\s*N[ộo]i|Piano\s*H[àa]\s*n[ộo]i|Piano\s*h[àa]\s*N[ộo]i|Piano\s*h[àa]\s*n[ộo]i|piano\s*H[àa]\s*N[ộo]i|H[ÀA]\s*N[ỘO]I\s*PIANO|PianoHanoi", flags=re.I)
+RE_MID_LOWER_BRAND = re.compile(r"Piano\s*h[àa]\s*n[ộo]i|Piano\s*H[àa]\s*n[ộo]i")
+RE_LOWER_BRAND = re.compile(r"piano\s*h[àa]\s*n[ộo]i|pianohanoi")
+RE_HASH_BRAND = re.compile(r"#(?:Piano[_\s]*H[àa][_\s]*N[ộo]i|pianohanoi|showroompianohanoi)", flags=re.I)
 RE_DOMAIN_PROSE = re.compile(r"(?:https?://)?(?:www\.)?pianohanoi\.com(?:/[\w\-./]*)?", flags=re.I)
-RE_EMAIL_PROSE = re.compile(r"pianohanoi123@gmail\.com", flags=re.I)
+RE_SPLIT_DOMAIN_HTML = re.compile(r">\s*www\.pianohanoi\.co</a>m", flags=re.I)
+RE_HREF_HOME = re.compile(r'href="(?:https?://)?(?:www\.)?pianohanoi\.com/?"', flags=re.I)
+RE_HREF_BAD_BLOG = re.compile(r'href="(?:[^"]*/)www\.pianohanoi\.com/?"', flags=re.I)
+RE_EMAIL_PROSE = re.compile(r"pianohanoi(?:123)?@gmail\.com", flags=re.I)
 HARAVAN_SIZE_SUFFIX_RE = re.compile(
     r"_(?:pico|icon|thumb|small|compact|medium|large|grande|1024x1024|2048x2048|master)(?=\.[a-zA-Z0-9]+$)",
     flags=re.I,
@@ -78,6 +82,10 @@ def rebrand_text(text: str) -> str:
         if "piano" not in low and "pianohanoi" not in low:
             return seg
         nfc = RE_EMAIL_PROSE.sub("pianomienbac@gmail.com", nfc)
+        nfc = RE_SPLIT_DOMAIN_HTML.sub(">pianomienbac.vn</a>", nfc)
+        nfc = RE_HREF_BAD_BLOG.sub('href="https://pianomienbac.vn"', nfc)
+        nfc = RE_HREF_HOME.sub('href="https://pianomienbac.vn"', nfc)
+        nfc = RE_HASH_BRAND.sub("#PianoMienBac", nfc)
         nfc = RE_UPPER_BRAND.sub("PIANO MIỀN BẮC", nfc)
         nfc = RE_MID_LOWER_BRAND.sub("Piano miền Bắc", nfc)
         nfc = RE_TITLE_BRAND.sub("Piano Miền Bắc", nfc)
@@ -321,11 +329,11 @@ DEFAULT_SITE_SETTINGS = {
     "address": ("LK39 Phố đi bộ Carnaby, KĐT Rue De Charm, 214 Nguyễn Xiển, Thanh Xuân, Hà Nội", "contact"),
     "legal_info": ("Công ty TNHH Nhạc Cụ Piano Miền Bắc — Hệ thống phân phối nhạc cụ chính hãng tại Việt Nam.", "legal"),
     "copyright": ("© Piano Miền Bắc. Tất cả các quyền được bảo lưu.", "legal"),
-    "facebook_url": ("https://www.facebook.com/", "social"),
-    "zalo_url": ("https://zalo.me/0985982949", "social"),
-    "youtube_url": ("https://www.youtube.com/", "social"),
-    "tiktok_url": ("https://www.tiktok.com/", "social"),
-    "messenger_url": ("https://m.me/", "social"),
+    "facebook_url": ("https://www.facebook.com/Showroom-Piano-H%C3%A0-N%E1%BB%99i-164105350463696/", "social"),
+    "zalo_url": ("https://zalo.me/71120546877843595", "social"),
+    "youtube_url": ("https://www.youtube.com/channel/UCFveTifqlqyja_Ar6tm4OEg", "social"),
+    "tiktok_url": ("https://www.tiktok.com/@piano.hanoi", "social"),
+    "messenger_url": ("https://m.me/164105350463696", "social"),
     "bank_transfer_info": ("Vui lòng liên hệ Hotline 0985 982 949 sau khi đặt đơn để nhận số tài khoản doanh nghiệp chính xác và xác nhận kiểm định đàn trước khi thanh toán.", "payment"),
     "warranty_policy_summary": ("Bảo hành chính hãng lên đến 5 năm đối với đàn Piano cơ, 12–24 tháng đối với Piano điện và hỗ trợ kỹ thuật tại gia.", "policies"),
     "shipping_policy_summary": ("Giao đàn và lắp đặt chuyên nghiệp nội thành Hà Nội; đóng kiện vận chuyển toàn quốc có bảo hiểm.", "policies"),
