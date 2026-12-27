@@ -20,7 +20,8 @@ from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from PIL import Image
 from pydantic import BaseModel
 
-from cms.db import MEDIA_CDN_BASE_URL, ROOT_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
+from cms.db import IS_VERCEL, MEDIA_CDN_BASE_URL, ROOT_DIR, STORAGE_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
+from cms.hf_storage import safe_media_rel_path, upload_bytes_to_hf
 from cms.global_media import (
     delete_global_media,
     get_global_media_stats,
@@ -46,8 +47,8 @@ from cms.security import (
 
 router = APIRouter(prefix="/api/admin/media/global", tags=["Admin Global Media"])
 
-MEDIA_UPLOADS_DIR = ROOT_DIR / "media" / "uploads"
-MEDIA_ORIGINALS_DIR = ROOT_DIR / "media" / "originals"
+MEDIA_UPLOADS_DIR = (STORAGE_DIR / "uploads") if IS_VERCEL else (ROOT_DIR / "media" / "uploads")
+MEDIA_ORIGINALS_DIR = (STORAGE_DIR / "originals") if IS_VERCEL else (ROOT_DIR / "media" / "originals")
 
 
 class DeletePreviewBody(BaseModel):
@@ -416,12 +417,16 @@ async def upload_global_media(
             except Exception:
                 pass
             url = f"/media/uploads/{safe_fld}/{uniq}"
+            fp_rel = safe_media_rel_path(dest, f"media/uploads/{safe_fld}/{uniq}")
+            orig_rel = safe_media_rel_path(orig_b, f"media/originals/{uniq}")
+            upload_bytes_to_hf(url, raw, commit_message=f"CMS Global upload {uniq}")
+            upload_bytes_to_hf(orig_rel, raw, commit_message=f"CMS Global backup {uniq}")
             conn.execute(
                 """
                 INSERT INTO media (filename, original_filename, folder, file_path, original_backup_path, url, mime_type, media_type, size_bytes, width, height, alt_text, category, created_by, created_at, updated_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?, 'image', ?, ?, ?, ?, 'general', ?, ?, ?)
                 """,
-                (uniq, f.filename or uniq, safe_fld, dest.relative_to(ROOT_DIR).as_posix(), orig_b.relative_to(ROOT_DIR).as_posix(), url, mime, len(raw), w, h, alt_text.strip() or stem, user["id"], now, now),
+                (uniq, f.filename or uniq, safe_fld, fp_rel, orig_rel, url, mime, len(raw), w, h, alt_text.strip() or stem, user["id"], now, now),
             )
             log_audit(conn, user, "global_media_upload", "media", uniq, f"Tải lên ảnh '{uniq}' vào {url}", ip=ip)
             created.append({"url": url, "filename": uniq, "width": w, "height": h, "size_bytes": len(raw)})
@@ -706,6 +711,10 @@ async def replace_global_media_with_upload(
     except Exception:
         pass
     new_url = f"/media/uploads/{uniq}"
+    fp_rel = safe_media_rel_path(dest, f"media/uploads/{uniq}")
+    orig_rel = safe_media_rel_path(orig_b, f"media/originals/{uniq}")
+    upload_bytes_to_hf(new_url, raw, commit_message=f"CMS Global replace-upload {uniq}")
+    upload_bytes_to_hf(orig_rel, raw, commit_message=f"CMS Global replace backup {uniq}")
     now = utc_now_iso()
     with db_session() as conn:
         conn.execute(
@@ -713,7 +722,7 @@ async def replace_global_media_with_upload(
             INSERT INTO media (filename, original_filename, folder, file_path, original_backup_path, url, mime_type, media_type, size_bytes, width, height, alt_text, category, created_by, created_at, updated_at)
             VALUES (?, ?, 'uploads', ?, ?, ?, ?, 'image', ?, ?, ?, ?, 'general', ?, ?, ?)
             """,
-            (uniq, file.filename or uniq, dest.relative_to(ROOT_DIR).as_posix(), orig_b.relative_to(ROOT_DIR).as_posix(), new_url, mime, len(raw), w, h, stem, user["id"], now, now),
+            (uniq, file.filename or uniq, fp_rel, orig_rel, new_url, mime, len(raw), w, h, stem, user["id"], now, now),
         )
     register_or_refresh_media_url(new_url)
     ref_ids = [int(x) for x in parse_json_col(ref_ids_json, []) if str(x).isdigit()]

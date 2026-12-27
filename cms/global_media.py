@@ -31,9 +31,11 @@ from bs4 import BeautifulSoup
 from PIL import Image
 
 from cms.db import (
+    IS_VERCEL,
     MEDIA_THUMBS_DIR,
     MEDIA_TRASH_DIR,
     ROOT_DIR,
+    STORAGE_DIR,
     db_session,
     parse_json_col,
     row_to_dict,
@@ -1665,8 +1667,11 @@ def delete_global_media(
                         "SELECT COUNT(*) FROM global_media_items WHERE file_path = ? AND id != ? AND status = 'active'",
                         (orig_fp, mid),
                     ).fetchone()[0]
-                    abs_orig = ensure_within_dir(ROOT_DIR / orig_fp, ROOT_DIR)
-                    if other_sharing == 0 and abs_orig.exists() and abs_orig.is_file():
+                    abs_orig = ensure_within_dir(
+                        (STORAGE_DIR / orig_fp[len("media/"):]) if (IS_VERCEL and orig_fp.startswith("media/uploads/")) else (ROOT_DIR / orig_fp),
+                        STORAGE_DIR if IS_VERCEL else ROOT_DIR,
+                    )
+                    if not IS_VERCEL and other_sharing == 0 and abs_orig.exists() and abs_orig.is_file():
                         MEDIA_TRASH_DIR.mkdir(parents=True, exist_ok=True)
                         trash_name = f"{it['media_uid']}_{uuid.uuid4().hex[:6]}_{pathlib.Path(orig_fp).name}"
                         abs_trash = ensure_within_dir(MEDIA_TRASH_DIR / trash_name, MEDIA_TRASH_DIR)
@@ -1962,7 +1967,10 @@ def register_or_refresh_media_url(raw_url: str) -> None:
     now = utc_now_iso()
     if can.startswith("/"):
         rel = canonical_to_rel_path(can)
-        abs_p = ensure_within_dir(ROOT_DIR / rel, ROOT_DIR)
+        if IS_VERCEL and rel.startswith(("media/uploads/", "media/originals/")):
+            abs_p = ensure_within_dir(STORAGE_DIR / rel[len("media/"):], STORAGE_DIR)
+        else:
+            abs_p = ensure_within_dir(ROOT_DIR / rel, ROOT_DIR)
         if not abs_p.exists() or not abs_p.is_file():
             return
         meta = inspect_local_image_file(abs_p, rel)

@@ -8,6 +8,14 @@
     {
       "source": "/media/cms/:path*",
       "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/cms/:path*"
+    },
+    {
+      "source": "/media/uploads/:path*",
+      "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/uploads/:path*"
+    },
+    {
+      "source": "/media/originals/:path*",
+      "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/originals/:path*"
     }
   ]
 }

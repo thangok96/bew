@@ -27,6 +27,12 @@ from pydantic import BaseModel, Field
 
 from cms.backup_service import create_backup
 from cms.db import IS_VERCEL, ROOT_DIR, STORAGE_DIR, db_session, parse_json_col, row_to_dict, rows_to_list, utc_now_iso
+from cms.hf_storage import (
+    download_from_hf,
+    resolve_media_disk_path,
+    safe_media_rel_path,
+    upload_bytes_to_hf,
+)
 from cms.migrate_data import DEFAULT_HOMEPAGE_SECTIONS, DEFAULT_THEME_SETTINGS, slugify
 from cms.security import (
     ensure_within_dir,
@@ -196,6 +202,10 @@ async def upload_media(
                     pass
 
             url = f"/media/uploads/{safe_folder}/{uniq}"
+            fp_rel = safe_media_rel_path(dest, f"media/uploads/{safe_folder}/{uniq}")
+            orig_rel = safe_media_rel_path(orig_backup, f"media/originals/{uniq}")
+            upload_bytes_to_hf(url, raw, commit_message=f"CMS upload {uniq}")
+            upload_bytes_to_hf(orig_rel, raw, commit_message=f"CMS backup {uniq}")
             cur = conn.execute(
                 """
                 INSERT INTO media (
@@ -204,8 +214,8 @@ async def upload_media(
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    uniq, f.filename or uniq, safe_folder, str(dest.relative_to(ROOT_DIR).as_posix()),
-                    str(orig_backup.relative_to(ROOT_DIR).as_posix()), url, mime, media_type,
+                    uniq, f.filename or uniq, safe_folder, fp_rel,
+                    orig_rel, url, mime, media_type,
                     len(raw), w, h, alt_text.strip() or stem.replace("-", " "), category,
                     user["id"], now, now,
                 ),
@@ -269,6 +279,10 @@ async def import_media_url(body: MediaImportUrlBody, request: Request):
         except Exception:
             pass
     url = f"/media/uploads/{safe_folder}/{uniq}"
+    fp_rel = safe_media_rel_path(dest, f"media/uploads/{safe_folder}/{uniq}")
+    orig_rel = safe_media_rel_path(orig_backup, f"media/originals/{uniq}")
+    upload_bytes_to_hf(url, data, commit_message=f"CMS import-url {uniq}")
+    upload_bytes_to_hf(orig_rel, data, commit_message=f"CMS import-url backup {uniq}")
     now = utc_now_iso()
     with db_session() as conn:
         cur = conn.execute(
@@ -276,7 +290,7 @@ async def import_media_url(body: MediaImportUrlBody, request: Request):
             INSERT INTO media (filename, original_filename, folder, file_path, original_backup_path, url, mime_type, media_type, size_bytes, width, height, alt_text, category, created_by, created_at, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (uniq, fname_guess, safe_folder, str(dest.relative_to(ROOT_DIR).as_posix()), str(orig_backup.relative_to(ROOT_DIR).as_posix()), url, mime, media_type, len(data), w, h, body.alt_text.strip() or stem, body.category, user["id"], now, now),
+            (uniq, fname_guess, safe_folder, fp_rel, orig_rel, url, mime, media_type, len(data), w, h, body.alt_text.strip() or stem, body.category, user["id"], now, now),
         )
         mid = int(cur.lastrowid)
         log_audit(conn, user, "media_import_url", "media", mid, f"Nhập media từ URL '{safe_url}'", ip=get_client_ip(request))
@@ -339,17 +353,25 @@ async def transform_media(media_id: int, body: MediaTransformBody, request: Requ
         m = conn.execute("SELECT * FROM media WHERE id = ?", (media_id,)).fetchone()
         if not m or m["media_type"] != "image":
             raise HTTPException(status_code=404, detail="Không tìm thấy tệp hình ảnh.")
-        src_path = ensure_within_dir(ROOT_DIR / m["file_path"], ROOT_DIR)
+        src_base = STORAGE_DIR if IS_VERCEL else ROOT_DIR
+        src_path = ensure_within_dir(resolve_media_disk_path(m["file_path"]), src_base)
         if not src_path.exists():
-            raise HTTPException(status_code=404, detail="Tệp vật lý không tồn tại trên đĩa.")
+            remote_bytes = download_from_hf(m["url"] or m["file_path"])
+            if not remote_bytes:
+                raise HTTPException(status_code=404, detail="Tệp vật lý không tồn tại trên đĩa hoặc CDN.")
+            src_path.parent.mkdir(parents=True, exist_ok=True)
+            src_path.write_bytes(remote_bytes)
 
         # Backup original first time if not yet backed up
         orig_backup_rel = m["original_backup_path"] or ""
-        if not orig_backup_rel or not (ROOT_DIR / orig_backup_rel).exists():
+        b_abs = resolve_media_disk_path(orig_backup_rel) if orig_backup_rel else None
+        if not orig_backup_rel or not (b_abs and b_abs.exists()):
             MEDIA_ORIGINALS_DIR.mkdir(parents=True, exist_ok=True)
-            bpath = MEDIA_ORIGINALS_DIR / f"orig_{media_id}_{src_path.name}"
+            bname = f"orig_{media_id}_{src_path.name}"
+            bpath = MEDIA_ORIGINALS_DIR / bname
             shutil.copy2(src_path, bpath)
-            orig_backup_rel = str(bpath.relative_to(ROOT_DIR).as_posix())
+            orig_backup_rel = safe_media_rel_path(bpath, f"media/originals/{bname}")
+            upload_bytes_to_hf(orig_backup_rel, bpath.read_bytes(), commit_message=f"CMS backup {bname}")
 
         with Image.open(src_path) as im:
             out = im.copy()
@@ -390,13 +412,15 @@ async def transform_media(media_id: int, body: MediaTransformBody, request: Requ
             w, h = out.size
 
         size_b = new_path.stat().st_size
+        new_rel = safe_media_rel_path(new_path, f"media/{new_url[len('/media/'):]}" if new_url.startswith("/media/") else m["file_path"])
+        upload_bytes_to_hf(new_url, new_path.read_bytes(), commit_message=f"CMS transform {new_path.name}")
         conn.execute(
             """
             UPDATE media SET filename = ?, file_path = ?, original_backup_path = ?, url = ?, mime_type = ?,
                              size_bytes = ?, width = ?, height = ?, updated_at = ?
             WHERE id = ?
             """,
-            (new_path.name, str(new_path.relative_to(ROOT_DIR).as_posix()), orig_backup_rel, new_url, new_mime, size_b, w, h, now, media_id),
+            (new_path.name, new_rel, orig_backup_rel, new_url, new_mime, size_b, w, h, now, media_id),
         )
         log_audit(conn, user, "media_transform", "media", media_id, f"Chỉnh sửa ảnh '{new_path.name}' ({w}x{h})", ip=get_client_ip(request))
     cms_store.reload()
@@ -416,11 +440,17 @@ async def restore_original_media(media_id: int, request: Request):
         m = conn.execute("SELECT * FROM media WHERE id = ?", (media_id,)).fetchone()
         if not m or not m["original_backup_path"]:
             raise HTTPException(status_code=400, detail="Không có bản ảnh gốc để khôi phục.")
-        bpath = ensure_within_dir(ROOT_DIR / m["original_backup_path"], MEDIA_ORIGINALS_DIR)
+        bpath = ensure_within_dir(resolve_media_disk_path(m["original_backup_path"]), MEDIA_ORIGINALS_DIR)
         if not bpath.exists():
-            raise HTTPException(status_code=404, detail="Tệp bản gốc không còn tồn tại.")
-        cur_path = ensure_within_dir(ROOT_DIR / m["file_path"], ROOT_DIR)
+            remote_orig = download_from_hf(m["original_backup_path"])
+            if not remote_orig:
+                raise HTTPException(status_code=404, detail="Tệp bản gốc không còn tồn tại.")
+            bpath.parent.mkdir(parents=True, exist_ok=True)
+            bpath.write_bytes(remote_orig)
+        cur_path = ensure_within_dir(resolve_media_disk_path(m["file_path"]), STORAGE_DIR if IS_VERCEL else ROOT_DIR)
+        cur_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(bpath, cur_path)
+        upload_bytes_to_hf(m["url"], cur_path.read_bytes(), commit_message=f"CMS restore {m['filename']}")
         w, h = None, None
         try:
             with Image.open(cur_path) as im:
@@ -477,7 +507,7 @@ async def delete_media(
             _replace_media_url_globally(conn, m["url"], replace_with_url.strip())
         # Only delete files physically inside media/uploads (never delete core built-in frontend/assets/images by mistake)
         if m["file_path"].startswith("media/uploads/"):
-            fp = ensure_within_dir(ROOT_DIR / m["file_path"], MEDIA_UPLOADS_DIR)
+            fp = ensure_within_dir(resolve_media_disk_path(m["file_path"]), MEDIA_UPLOADS_DIR)
             if fp.exists():
                 fp.unlink()
         conn.execute("DELETE FROM media WHERE id = ?", (media_id,))
