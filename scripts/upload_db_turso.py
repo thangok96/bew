@@ -98,7 +98,8 @@ def main() -> None:
     headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
     orgs = requests.get("https://api.turso.tech/v1/organizations", headers=headers, timeout=30)
     orgs.raise_for_status()
-    org_list = orgs.json().get("organizations") or orgs.json()
+    orgs_json = orgs.json()
+    org_list = orgs_json.get("organizations") if isinstance(orgs_json, dict) else orgs_json
     if not org_list:
         raise RuntimeError(f"No Turso organizations found: {orgs.text}")
     org_slug = org_list[0]["slug"]
@@ -108,15 +109,21 @@ def main() -> None:
     if not grp_name:
         grps = requests.get(f"https://api.turso.tech/v1/organizations/{org_slug}/groups", headers=headers, timeout=30)
         grps.raise_for_status()
-        glist = grps.json().get("groups") or []
+        grps_json = grps.json()
+        glist = grps_json.get("groups") if isinstance(grps_json, dict) else grps_json
         if not glist:
+            locs_r = requests.get("https://api.turso.tech/v1/locations", headers=headers, timeout=20)
+            locs = list((locs_r.json().get("locations") or {}).keys()) if locs_r.ok else []
+            loc_pick = "aws-ap-southeast-1" if "aws-ap-southeast-1" in locs else (locs[0] if locs else "aws-us-east-1")
+            print(f"[2b] Creating group 'default' at {loc_pick}...", flush=True)
             cg = requests.post(
                 f"https://api.turso.tech/v1/organizations/{org_slug}/groups",
                 headers=headers,
-                json={"name": "default", "location": "sin"},
+                json={"name": "default", "location": loc_pick},
                 timeout=30,
             )
-            cg.raise_for_status()
+            if cg.status_code >= 400:
+                raise RuntimeError(f"Group create failed {cg.status_code}: {cg.text}")
             grp_name = "default"
         else:
             grp_name = glist[0]["name"]
@@ -126,7 +133,9 @@ def main() -> None:
     # Check if database already exists; if so reuse hostname else create with database_upload seed
     existing_dbs = requests.get(f"https://api.turso.tech/v1/organizations/{org_slug}/databases", headers=headers, timeout=30)
     existing_dbs.raise_for_status()
-    db_info = next((d for d in (existing_dbs.json().get("databases") or []) if d["Name"] == args.db_name), None)
+    dbs_json = existing_dbs.json()
+    dlist = dbs_json.get("databases") if isinstance(dbs_json, dict) else dbs_json
+    db_info = next((d for d in (dlist or []) if d.get("Name") == args.db_name), None)
     if db_info:
         # Delete old empty/stale DB before re-seeding clean database_upload
         print(f"      Database '{args.db_name}' already exists; recreating cleanly for full upload...", flush=True)

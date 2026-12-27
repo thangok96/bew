@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/media/:path*",
+      "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/index"
     }
