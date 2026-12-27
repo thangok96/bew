@@ -62,6 +62,9 @@ KOREA_PIANO_VENDORS = {"samick", "youngchang", "young chang", "sojin", "daewoo",
 class StoreBridge:
     def __init__(self) -> None:
         self._lock = threading.RLock()
+        self._bg_lock = threading.Lock()
+        self._bg_running = False
+        self._bg_pending = False
         self.version: int = 0
         self.resolver = ImageResolver()
 
@@ -162,7 +165,41 @@ class StoreBridge:
                     node.replace_with(new)
         return "".join(str(c) for c in root_div.contents).strip()
 
-    def reload(self) -> None:
+    def reload(self, wait: bool = False) -> None:
+        """Refresh the in-memory storefront cache.
+
+        On remote Turso running locally, the refresh costs several round trips, so after the first
+        load it runs in a coalesced background thread (many quick saves -> one reload) and the Admin
+        request returns immediately. On Vercel (serverless freezes background threads) and on local
+        SQLite it stays synchronous.
+        """
+        from cms.db import IS_VERCEL
+
+        if wait or not USE_TURSO or IS_VERCEL or self.version == 0:
+            self._reload_now()
+            return
+        with self._bg_lock:
+            if self._bg_running:
+                self._bg_pending = True
+                return
+            self._bg_running = True
+
+        def _worker() -> None:
+            while True:
+                try:
+                    self._reload_now()
+                except Exception as exc:  # keep serving the previous cache on failure
+                    print(f"[store] background reload failed: {exc}", flush=True)
+                with self._bg_lock:
+                    if self._bg_pending:
+                        self._bg_pending = False
+                        continue
+                    self._bg_running = False
+                    return
+
+        threading.Thread(target=_worker, name="store-reload", daemon=True).start()
+
+    def _reload_now(self) -> None:
         """Reload all published storefront indices atomically from SQLite."""
         with self._lock:
             with db_session() as conn:

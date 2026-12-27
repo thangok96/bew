@@ -208,6 +208,23 @@ class TursoCursor:
         return iter(self._rows[self._pos :])
 
 
+_SESSION_LOCK = threading.Lock()
+_SESSION: requests.Session | None = None
+
+
+def _shared_session() -> requests.Session:
+    """One keep-alive HTTP session for the whole process (avoids a new TLS handshake per DB session)."""
+    global _SESSION
+    with _SESSION_LOCK:
+        if _SESSION is None:
+            s = requests.Session()
+            adapter = requests.adapters.HTTPAdapter(pool_connections=4, pool_maxsize=32)
+            s.mount("https://", adapter)
+            s.mount("http://", adapter)
+            _SESSION = s
+        return _SESSION
+
+
 class TursoConnection:
     """Thread-safe SQLite-compatible connection backed by Turso Hrana HTTP v2."""
 
@@ -221,14 +238,13 @@ class TursoConnection:
         self._baton: str | None = None
         self._in_tx: bool = False
         self._closed: bool = False
-        self._session = requests.Session()
-        self._session.headers.update(
-            {
-                "Authorization": f"Bearer {self.auth_token}",
-                "Content-Type": "application/json",
-                "Accept-Encoding": "gzip, deflate",
-            }
-        )
+        self._fk: bool = False
+        self._session = _shared_session()
+        self._headers = {
+            "Authorization": f"Bearer {self.auth_token}",
+            "Content-Type": "application/json",
+            "Accept-Encoding": "gzip, deflate",
+        }
 
     def _pipeline(self, reqs: list[dict[str, Any]], close_after: bool = False) -> list[dict[str, Any]]:
         if self._closed:
@@ -237,7 +253,7 @@ class TursoConnection:
         if close_after:
             payload_reqs.append({"type": "close"})
         body = {"baton": self._baton, "requests": payload_reqs}
-        resp = self._session.post(self.pipeline_url, data=json.dumps(body), timeout=self.timeout)
+        resp = self._session.post(self.pipeline_url, data=json.dumps(body), headers=self._headers, timeout=self.timeout)
         if resp.status_code >= 400:
             raise sqlite3.OperationalError(f"Turso HTTP {resp.status_code}: {resp.text[:500]}")
         data = resp.json()
@@ -274,9 +290,21 @@ class TursoConnection:
         lrid = int(lrid_raw) if lrid_raw not in (None, "") else None
         return TursoCursor(cols, parsed_rows, rc, lrid)
 
+    def _tx_prefix(self) -> list[dict[str, Any]]:
+        """Statements that must precede the first write of a fresh stream (sent in the SAME HTTP request)."""
+        reqs: list[dict[str, Any]] = []
+        if self._fk:
+            reqs.append({"type": "execute", "stmt": {"sql": "PRAGMA foreign_keys = ON"}})
+        reqs.append({"type": "execute", "stmt": {"sql": "BEGIN IMMEDIATE"}})
+        return reqs
+
+    @staticmethod
+    def _is_read(sql_upper: str) -> bool:
+        return sql_upper.startswith(("SELECT", "EXPLAIN", "WITH", "PRAGMA"))
+
     def _ensure_tx_started(self, sql_upper: str) -> None:
-        if not self._in_tx and not sql_upper.startswith(("BEGIN", "COMMIT", "ROLLBACK", "PRAGMA", "SELECT", "EXPLAIN", "WITH")):
-            self._pipeline([{"type": "execute", "stmt": {"sql": "BEGIN IMMEDIATE"}}], close_after=False)
+        if not self._in_tx and not sql_upper.startswith(("BEGIN", "COMMIT", "ROLLBACK")) and not self._is_read(sql_upper):
+            self._pipeline(self._tx_prefix(), close_after=False)
             self._in_tx = True
 
     def execute(self, sql: str, parameters: Iterable[Any] = ()) -> TursoCursor:
@@ -286,19 +314,35 @@ class TursoConnection:
             # Ignore local-file SQLite PRAGMAs that aren't applicable or fail in remote Hrana
             if low.startswith("pragma journal_mode") or low.startswith("pragma synchronous") or low.startswith("pragma busy_timeout"):
                 return TursoCursor([], [], 0, None)
+            if low.startswith("pragma foreign_keys"):
+                # Deferred: applied inside the first write request (no extra network round trip).
+                self._fk = "on" in low or "= 1" in low or "=1" in low
+                return TursoCursor([], [], 0, None)
             if low.startswith("begin"):
                 if not self._in_tx:
-                    self._pipeline([{"type": "execute", "stmt": {"sql": cleaned}}], close_after=False)
+                    self._pipeline(self._tx_prefix(), close_after=False)
                     self._in_tx = True
                 return TursoCursor([], [], 0, None)
 
             args = [_encode_arg(v) for v in (parameters or ())]
-            self._ensure_tx_started(cleaned.upper())
             stmt = {"sql": cleaned}
             if args:
                 stmt["args"] = args
-            close_now = False
-            results = self._pipeline([{"type": "execute", "stmt": stmt}], close_after=close_now)
+            upper = cleaned.upper()
+            exec_req = {"type": "execute", "stmt": stmt}
+            if self._in_tx:
+                results = self._pipeline([exec_req], close_after=False)
+            elif self._is_read(upper) and not self._baton:
+                # Stateless read: execute + close the stream in ONE request.
+                results = self._pipeline([exec_req], close_after=True)
+            elif self._is_read(upper):
+                results = self._pipeline([exec_req], close_after=False)
+            else:
+                # First write: [PRAGMA fk, BEGIN IMMEDIATE, statement] in ONE request.
+                prefix = self._tx_prefix()
+                results = self._pipeline(prefix + [exec_req], close_after=False)
+                self._in_tx = True
+                results = results[len(prefix):]
             return self._parse_cursor(results[0] if results else {})
 
     def executemany(self, sql: str, seq_of_parameters: Iterable[Iterable[Any]]) -> TursoCursor:
@@ -369,4 +413,3 @@ class TursoConnection:
                 except Exception:
                     pass
             self._closed = True
-            self._session.close()
