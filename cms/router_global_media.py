@@ -607,7 +607,11 @@ async def serve_global_thumbnail(media_id: int, request: Request, size: int = Qu
             with db_session() as conn:
                 row = conn.execute("SELECT canonical_url FROM global_media_items WHERE id = ?", (media_id,)).fetchone()
                 if row and str(row["canonical_url"] or "").startswith("/media/"):
-                    cdn_url = f"{MEDIA_CDN_BASE_URL}/{row['canonical_url'][len('/media/'):].lstrip('/')}"
+                    from cms.store_bridge import cms_store
+
+                    rel = row["canonical_url"][len("/media/"):].lstrip("/")
+                    hf_rel = cms_store.resolver.hf_shard_map.get(rel, rel)
+                    cdn_url = f"{MEDIA_CDN_BASE_URL}/{hf_rel}"
                     return RedirectResponse(url=cdn_url, status_code=302, headers={"Cache-Control": "public, max-age=86400"})
         no_img = ROOT_DIR / "frontend" / "assets" / "images" / "no-image.png"
         if no_img.exists():

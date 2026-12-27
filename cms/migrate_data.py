@@ -24,6 +24,8 @@ from PIL import Image
 from cms.backup_service import create_backup
 from cms.db import (
     DB_PATH,
+    IS_VERCEL,
+    MEDIA_CDN_BASE_URL,
     ROOT_DIR,
     db_session,
     run_migrations,
@@ -122,6 +124,14 @@ class ImageResolver:
         self.image_map: dict[str, str] = {}
         self.stem_map: dict[str, str] = {}
         self.asset_map: dict[str, str] = {}
+        self.hf_shard_map: dict[str, str] = {}
+
+        shard_file = DATA_DIR / "media_hf_sharded.json"
+        if shard_file.exists():
+            try:
+                self.hf_shard_map = json.loads(shard_file.read_text(encoding="utf-8"))
+            except Exception:
+                self.hf_shard_map = {}
 
         if ASSETS_IMAGES_DIR.exists():
             for p in ASSETS_IMAGES_DIR.glob("*"):
@@ -153,20 +163,30 @@ class ImageResolver:
                     self.image_map.setdefault(orig_url[6:], web_path)
                     self.image_map.setdefault("http:" + orig_url[6:], web_path)
 
+    def _to_cdn(self, web_path: str) -> str:
+        if MEDIA_CDN_BASE_URL and web_path.startswith("/media/"):
+            rel = web_path[len("/media/"):].lstrip("/")
+            if IS_VERCEL or not (MEDIA_DIR / rel).exists():
+                hf_rel = self.hf_shard_map.get(rel, rel)
+                return f"{MEDIA_CDN_BASE_URL}/{hf_rel}"
+        return web_path
+
     def resolve(self, src: Any, handle: str | None = None) -> str:
         if isinstance(src, dict):
             src = src.get("src") or ""
         if not src:
             return "/assets/images/no-image.png"
         s = str(src).strip()
-        if s.startswith("/media/") or s.startswith("/assets/"):
+        if s.startswith("/assets/"):
             return s
+        if s.startswith("/media/"):
+            return self._to_cdn(s)
         if s in self.image_map:
-            return self.image_map[s]
+            return self._to_cdn(self.image_map[s])
         if s.startswith("//") and ("https:" + s) in self.image_map:
-            return self.image_map["https:" + s]
+            return self._to_cdn(self.image_map["https:" + s])
         if s.startswith("http://") and ("https://" + s[7:]) in self.image_map:
-            return self.image_map["https://" + s[7:]]
+            return self._to_cdn(self.image_map["https://" + s[7:]])
 
         u_parse = ("https:" + s) if s.startswith("//") else s
         fname = pathlib.PurePosixPath(urllib.parse.unquote(urllib.parse.urlparse(u_parse).path)).name
@@ -174,17 +194,17 @@ class ImageResolver:
             if handle:
                 cand = MEDIA_DIR / "products" / handle / fname
                 if cand.exists() and cand.stat().st_size > 0:
-                    return f"/media/products/{handle}/{fname}"
+                    return self._to_cdn(f"/media/products/{handle}/{fname}")
                 base_fname = HARAVAN_SIZE_SUFFIX_RE.sub("", fname)
                 cand2 = MEDIA_DIR / "products" / handle / base_fname
                 if cand2.exists() and cand2.stat().st_size > 0:
-                    return f"/media/products/{handle}/{base_fname}"
+                    return self._to_cdn(f"/media/products/{handle}/{base_fname}")
             low = fname.lower()
             if low in self.stem_map:
-                return self.stem_map[low]
+                return self._to_cdn(self.stem_map[low])
             base_low = HARAVAN_SIZE_SUFFIX_RE.sub("", fname).lower()
             if base_low in self.stem_map:
-                return self.stem_map[base_low]
+                return self._to_cdn(self.stem_map[base_low])
             if low in self.asset_map:
                 return self.asset_map[low]
             if base_low in self.asset_map:

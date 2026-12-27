@@ -285,8 +285,9 @@ class StoreBridge:
                         imgs = [p["featured_image"]]
                     if not imgs:
                         imgs = ["/assets/images/no-image.png"]
+                    imgs = [self.resolve_image_url(u, p.get("handle")) for u in imgs]
                     p["_local_images"] = imgs
-                    p["_featured_image"] = p.get("featured_image") or imgs[0]
+                    p["_featured_image"] = self.resolve_image_url(p.get("featured_image"), p.get("handle")) if p.get("featured_image") else imgs[0]
                     tags_list = parse_json_col(p.get("tags_json"), [])
                     p["_tags_list"] = tags_list
                     p["_specs"] = parse_json_col(p.get("specs_json"), {})

@@ -79,8 +79,9 @@ else:
             if local_tmp.exists() and local_tmp.is_file():
                 return FileResponse(str(local_tmp))
         if MEDIA_CDN_BASE_URL:
-            target = f"{MEDIA_CDN_BASE_URL}/{clean_p}"
-            return RedirectResponse(url=target, status_code=302, headers={"Cache-Control": "public, max-age=86400"})
+            hf_rel = store.resolver.hf_shard_map.get(clean_p, clean_p)
+            target = f"{MEDIA_CDN_BASE_URL}/{hf_rel}"
+            return RedirectResponse(url=target, status_code=301, headers={"Cache-Control": "public, max-age=31536000"})
         raise HTTPException(status_code=404, detail="Media file not found")
 if ADMIN_UI_DIR.exists():
     app.mount("/admin-assets", StaticFiles(directory=str(ADMIN_UI_DIR)), name="admin-assets")

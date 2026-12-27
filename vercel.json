@@ -2,12 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/media/:path*",
-      "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/:path*"
+      "source": "/media/products/:path*",
+      "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/products/:path*"
     },
     {
-      "source": "/(.*)",
-      "destination": "/api/index"
+      "source": "/media/cms/:path*",
+      "destination": "https://huggingface.co/datasets/thangphamxxx/piano-mien-bac-media/resolve/main/cms/:path*"
     }
   ]
 }
