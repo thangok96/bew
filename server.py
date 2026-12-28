@@ -72,7 +72,7 @@ if MEDIA_DIR.exists() and any(MEDIA_DIR.iterdir()):
     app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
 else:
     @app.get("/media/{file_path:path}")
-    async def media_cdn_fallback(file_path: str):
+    def media_cdn_fallback(file_path: str):
         clean_p = file_path.lstrip("/")
         if clean_p.startswith(("uploads/", "originals/")):
             local_tmp = pathlib.Path("/tmp/pmb_storage") / clean_p
@@ -305,7 +305,7 @@ def _serve_admin_spa() -> HTMLResponse:
 
 
 @app.get("/admin/logout", include_in_schema=False)
-async def admin_logout_page(request: Request):
+def admin_logout_page(request: Request):
     raw_token = request.cookies.get(SESSION_COOKIE_NAME)
     if raw_token:
         with db_session() as conn:
@@ -316,14 +316,14 @@ async def admin_logout_page(request: Request):
 
 
 @app.get("/admin/setup", response_class=HTMLResponse, include_in_schema=False)
-async def admin_setup_page():
+def admin_setup_page():
     if has_any_owner():
         return RedirectResponse(url="/admin/login", status_code=302)
     return _serve_admin_spa()
 
 
 @app.get("/admin/login", response_class=HTMLResponse, include_in_schema=False)
-async def admin_login_page(request: Request):
+def admin_login_page(request: Request):
     if not has_any_owner():
         return RedirectResponse(url="/admin/setup", status_code=302)
     if get_current_admin_optional(request):
@@ -333,7 +333,7 @@ async def admin_login_page(request: Request):
 
 @app.get("/admin", response_class=HTMLResponse, include_in_schema=False)
 @app.get("/admin/{subpath:path}", response_class=HTMLResponse, include_in_schema=False)
-async def admin_dashboard_spa(request: Request, subpath: str = ""):
+def admin_dashboard_spa(request: Request, subpath: str = ""):
     if not has_any_owner():
         return RedirectResponse(url="/admin/setup", status_code=302)
     if not get_current_admin_optional(request):
@@ -345,13 +345,13 @@ async def admin_dashboard_spa(request: Request, subpath: str = ""):
 # SEO Sitemap, Favicon & Nested Asset Fallbacks
 # ---------------------------------------------------------------------------
 @app.get("/sitemap.xml", include_in_schema=False)
-async def dynamic_sitemap(request: Request):
+def dynamic_sitemap(request: Request):
     base = f"{request.url.scheme}://{request.url.netloc}"
     return Response(content=store.build_sitemap_xml(base), media_type="application/xml; charset=utf-8")
 
 
 @app.get("/favicon.ico", include_in_schema=False)
-async def favicon():
+def favicon():
     fav_rel = str(store.site_settings.get("favicon_url") or "/assets/images/favicon.png").lstrip("/")
     cand = (FRONTEND_DIR / fav_rel) if fav_rel.startswith("assets/") else (ROOT / fav_rel)
     if cand.exists() and cand.is_file():
@@ -363,7 +363,7 @@ async def favicon():
 
 
 @app.get("/{prefix}/assets/{rest:path}", include_in_schema=False)
-async def nested_assets_fallback(prefix: str, rest: str):
+def nested_assets_fallback(prefix: str, rest: str):
     target = (ASSETS_DIR / rest).resolve()
     if str(target).startswith(str(ASSETS_DIR.resolve())) and target.is_file():
         return FileResponse(str(target))
@@ -374,7 +374,7 @@ async def nested_assets_fallback(prefix: str, rest: str):
 # Public JSON APIs (/api/*) — Strictly Public Data Only (NO Cost/PII/Admin Data)
 # ---------------------------------------------------------------------------
 @app.get("/api/stats")
-async def api_stats():
+def api_stats():
     return {
         "brand": store.site_settings.get("business_name", "Piano Miền Bắc"),
         "collections_count": len(store.collections),
@@ -386,7 +386,7 @@ async def api_stats():
 
 
 @app.get("/api/collections")
-async def api_collections():
+def api_collections():
     return [
         {
             "id": c["id"],
@@ -400,7 +400,7 @@ async def api_collections():
 
 
 @app.get("/api/collections/{handle}")
-async def api_collection_detail(
+def api_collection_detail(
     handle: str,
     page: int = Query(1, ge=1),
     limit: int = Query(24, ge=1, le=200),
@@ -436,7 +436,7 @@ async def api_collection_detail(
 
 
 @app.get("/api/products")
-async def api_products(
+def api_products(
     q: str = Query(""),
     page: int = Query(1, ge=1),
     limit: int = Query(24, ge=1, le=200),
@@ -468,7 +468,7 @@ async def api_products(
 
 
 @app.get("/api/products/{handle}")
-async def api_product_detail(handle: str):
+def api_product_detail(handle: str):
     p = store.products_by_handle.get(handle)
     if not p:
         raise HTTPException(status_code=404, detail="Product not found")
@@ -496,7 +496,7 @@ async def api_product_detail(handle: str):
 
 
 @app.get("/api/blogs")
-async def api_blogs(
+def api_blogs(
     category: str = Query("all"),
     q: str = Query(""),
     page: int = Query(1, ge=1),
@@ -519,7 +519,7 @@ async def api_blogs(
 
 
 @app.get("/api/blogs/{slug}")
-async def api_blog_detail(slug: str, category: Optional[str] = None):
+def api_blog_detail(slug: str, category: Optional[str] = None):
     b = store.blogs_by_cat_slug.get((category, slug)) if category else store.blogs_by_slug.get(slug)
     if not b:
         raise HTTPException(status_code=404, detail="Blog post not found")
@@ -528,7 +528,7 @@ async def api_blog_detail(slug: str, category: Optional[str] = None):
 
 
 @app.get("/api/search")
-async def api_search(q: str = Query("")):
+def api_search(q: str = Query("")):
     prods = filter_products_by_query(q)[:20]
     arts = filter_blogs_by_query(q)[:10]
     return {
@@ -693,7 +693,7 @@ def _build_cart_payload(sid: str, cart: dict[int, int]) -> dict:
 
 
 @app.get("/cart.js")
-async def cart_js(request: Request):
+def cart_js(request: Request):
     sid, cart = _get_cart_dict(request)
     resp = JSONResponse(_build_cart_payload(sid, cart))
     resp.set_cookie("pmb_sid", sid, httponly=True, samesite="lax")
@@ -770,7 +770,7 @@ async def cart_update(request: Request):
 
 
 @app.post("/cart/clear.js")
-async def cart_clear(request: Request):
+def cart_clear(request: Request):
     sid, cart = _get_cart_dict(request)
     cart.clear()
     store.cart_promos.pop(sid, None)
@@ -781,7 +781,7 @@ async def cart_clear(request: Request):
 
 
 @app.get("/cart")
-async def cart_page(request: Request, view: Optional[str] = None):
+def cart_page(request: Request, view: Optional[str] = None):
     sid, cart = _get_cart_dict(request)
     payload = _build_cart_payload(sid, cart)
     if view == "count":
@@ -797,7 +797,7 @@ async def cart_page(request: Request, view: Optional[str] = None):
 
 
 @app.get("/checkout", response_class=HTMLResponse)
-async def checkout_page(request: Request):
+def checkout_page(request: Request):
     sid, cart = _get_cart_dict(request)
     payload = _build_cart_payload(sid, cart)
     resp = HTMLResponse(ui_shell.render_checkout_view(payload))
@@ -810,7 +810,7 @@ async def checkout_page(request: Request):
 # ---------------------------------------------------------------------------
 @app.get("/", response_class=HTMLResponse)
 @app.get("/index.html", response_class=HTMLResponse)
-async def homepage(
+def homepage(
     request: Request,
     preview_draft: int = Query(0),
     editor: int = Query(0),
@@ -825,7 +825,7 @@ async def homepage(
 
 
 @app.get("/pages/{slug}", response_class=HTMLResponse)
-async def static_page(slug: str):
+def static_page(slug: str):
     clean_slug = slug[:-5] if slug.endswith(".html") else slug
     if clean_slug == "frontpage":
         return RedirectResponse(url="/")
@@ -847,7 +847,7 @@ async def static_page(slug: str):
 
 
 @app.get("/account/login", response_class=HTMLResponse)
-async def account_login_notice():
+def account_login_notice():
     return HTMLResponse(
         ui_shell.render_unimplemented_notice_view(
             page_title="Đăng nhập tài khoản khách hàng",
@@ -858,7 +858,7 @@ async def account_login_notice():
 
 
 @app.get("/account/register", response_class=HTMLResponse)
-async def account_register_notice():
+def account_register_notice():
     return HTMLResponse(
         ui_shell.render_unimplemented_notice_view(
             page_title="Đăng ký tài khoản khách hàng",
@@ -869,12 +869,12 @@ async def account_register_notice():
 
 
 @app.get("/collections", response_class=HTMLResponse)
-async def collections_root():
+def collections_root():
     return RedirectResponse(url="/collections/all")
 
 
 @app.get("/collections/vendors", response_class=HTMLResponse)
-async def collections_by_vendor(
+def collections_by_vendor(
     q: str = Query(""),
     page: int = Query(1, ge=1),
     sort_by: str = Query("created-descending"),
@@ -900,7 +900,7 @@ async def collections_by_vendor(
 
 
 @app.get("/collections/types", response_class=HTMLResponse)
-async def collections_by_type(
+def collections_by_type(
     q: str = Query(""),
     page: int = Query(1, ge=1),
     sort_by: str = Query("created-descending"),
@@ -926,7 +926,7 @@ async def collections_by_type(
 
 
 @app.get("/collections/{handle}", response_class=HTMLResponse)
-async def collection_detail(
+def collection_detail(
     handle: str,
     page: int = Query(1, ge=1),
     sort_by: str = Query("created-descending"),
@@ -959,7 +959,7 @@ async def collection_detail(
 
 
 @app.get("/products/{handle_ext}")
-async def product_detail_or_json(handle_ext: str):
+def product_detail_or_json(handle_ext: str):
     if handle_ext.endswith(".json") or handle_ext.endswith(".js"):
         ext_len = 5 if handle_ext.endswith(".json") else 3
         h = handle_ext[:-ext_len]
@@ -978,7 +978,7 @@ async def product_detail_or_json(handle_ext: str):
 
 
 @app.get("/search")
-async def search_endpoint(
+def search_endpoint(
     q: str = Query(""),
     type: str = Query("product"),
     view: Optional[str] = Query(None),
@@ -1055,7 +1055,7 @@ async def search_endpoint(
 
 
 @app.get("/blogs", response_class=HTMLResponse)
-async def blogs_root():
+def blogs_root():
     return RedirectResponse(url="/blogs/all")
 
 
@@ -1068,7 +1068,7 @@ def _render_blog_article(blog_rec: dict) -> HTMLResponse:
 
 
 @app.get("/blogs/{seg1}", response_class=HTMLResponse)
-async def blogs_single_segment(seg1: str, page: int = Query(1, ge=1)):
+def blogs_single_segment(seg1: str, page: int = Query(1, ge=1)):
     clean = seg1[:-5] if seg1.endswith(".html") else seg1
     if clean == "all":
         return HTMLResponse(ui_shell.render_blog_listing_view("all", store.blogs, "/blogs/all", page=page))
@@ -1083,7 +1083,7 @@ async def blogs_single_segment(seg1: str, page: int = Query(1, ge=1)):
 
 
 @app.get("/blogs/{category}/{slug}", response_class=HTMLResponse)
-async def blog_article_with_category(category: str, slug: str):
+def blog_article_with_category(category: str, slug: str):
     clean_slug = slug[:-5] if slug.endswith(".html") else slug
     rec = store.blogs_by_cat_slug.get((category, clean_slug)) or store.blogs_by_slug.get(clean_slug)
     if not rec:

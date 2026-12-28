@@ -15,6 +15,8 @@ import pathlib
 import re
 import secrets
 import socket
+import threading
+import time
 import urllib.parse
 from typing import Any, Optional
 
@@ -350,12 +352,28 @@ def resolve_user_permissions(role_code: str, role_perms_json: str, custom_perms_
     return set(role_perms)
 
 
+_SESSION_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
+_SESSION_CACHE_TTL = 20.0
+_SESSION_CACHE_LOCK = threading.Lock()
+
+
+def invalidate_session_cache() -> None:
+    """Drop cached admin sessions (call after logout / password change / user disable)."""
+    with _SESSION_CACHE_LOCK:
+        _SESSION_CACHE.clear()
+
+
 def get_current_admin_optional(request: Request) -> Optional[dict[str, Any]]:
     raw_token = request.cookies.get(SESSION_COOKIE_NAME)
     if not raw_token:
         return None
     token_hash = hash_session_token(raw_token)
     now_iso = utc_now_iso()
+    mono = time.monotonic()
+    with _SESSION_CACHE_LOCK:
+        hit = _SESSION_CACHE.get(token_hash)
+    if hit and hit[0] > mono and hit[1].get("expires_at", "") >= now_iso:
+        return dict(hit[1])
     with db_session() as conn:
         row = conn.execute(
             """
@@ -378,6 +396,10 @@ def get_current_admin_optional(request: Request) -> Optional[dict[str, Any]]:
         d["permissions"] = sorted(
             resolve_user_permissions(d["role_code"], d["role_perms_json"], d["custom_permissions_json"])
         )
+        with _SESSION_CACHE_LOCK:
+            if len(_SESSION_CACHE) > 256:
+                _SESSION_CACHE.clear()
+            _SESSION_CACHE[token_hash] = (mono + _SESSION_CACHE_TTL, dict(d))
         return d
 
 

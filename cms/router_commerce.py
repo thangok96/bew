@@ -38,7 +38,7 @@ router = APIRouter(tags=["admin-commerce"])
 # DASHBOARD & REPORTS (§5 — 100% Real Data from SQLite, ZERO Fake Metrics)
 # ---------------------------------------------------------------------------
 @router.get("/api/admin/dashboard")
-async def admin_dashboard(request: Request, range_type: str = Query("day")):
+def admin_dashboard(request: Request, range_type: str = Query("day")):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         p_stats = row_to_dict(
@@ -150,7 +150,7 @@ async def admin_dashboard(request: Request, range_type: str = Query("day")):
 
 
 @router.get("/api/admin/reports")
-async def admin_reports(request: Request, period: str = Query("month")):
+def admin_reports(request: Request, period: str = Query("month")):
     require_admin(request, "reports.view")
     grp = {"day": "substr(created_at, 1, 10)", "week": "strftime('%Y-W%W', created_at)", "month": "substr(created_at, 1, 7)"}.get(period, "substr(created_at, 1, 7)")
     with db_session() as conn:
@@ -230,7 +230,7 @@ def _upsert_customer(conn, full_name: str, phone: str, email: str, address: str)
 
 
 @router.get("/api/admin/orders")
-async def list_orders(
+def list_orders(
     request: Request,
     q: str = Query(""),
     status: str = Query("all"),
@@ -267,7 +267,7 @@ async def list_orders(
 
 
 @router.get("/api/admin/orders/{order_id}")
-async def get_order_detail(order_id: int, request: Request):
+def get_order_detail(order_id: int, request: Request):
     require_admin(request, "orders.view")
     with db_session() as conn:
         row = conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
@@ -303,7 +303,7 @@ class OrderCreateBody(BaseModel):
 
 
 @router.post("/api/admin/orders")
-async def admin_create_order(body: OrderCreateBody, request: Request):
+def admin_create_order(body: OrderCreateBody, request: Request):
     user = require_admin(request, "orders.create")
     now = utc_now_iso()
     code = _generate_order_code()
@@ -404,7 +404,7 @@ class OrderPatchBody(BaseModel):
 
 
 @router.patch("/api/admin/orders/{order_id}")
-async def update_order(order_id: int, body: OrderPatchBody, request: Request):
+def update_order(order_id: int, body: OrderPatchBody, request: Request):
     user = require_admin(request, "orders.edit")
     now = utc_now_iso()
     with db_session() as conn:
@@ -423,7 +423,7 @@ async def update_order(order_id: int, body: OrderPatchBody, request: Request):
 
 
 @router.get("/api/admin/orders/{order_id}/print", response_class=HTMLResponse)
-async def print_order_invoice(order_id: int, request: Request):
+def print_order_invoice(order_id: int, request: Request):
     require_admin(request, "orders.view")
     with db_session() as conn:
         o = row_to_dict(conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone())
@@ -456,7 +456,7 @@ Phí vận chuyển: <strong>{format_vnd(o['shipping_fee_vnd'])}</strong><br>
 
 
 @router.get("/api/admin/orders/export/file")
-async def export_orders(request: Request, fmt: str = Query("xlsx")):
+def export_orders(request: Request, fmt: str = Query("xlsx")):
     require_admin(request, "orders.export")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT order_code, customer_name, customer_phone, customer_email, shipping_address, status, payment_method, payment_status, shipping_status, subtotal_vnd, discount_vnd, total_vnd, promo_code, created_at FROM orders ORDER BY id DESC").fetchall())
@@ -516,7 +516,7 @@ async def storefront_apply_promo(request: Request):
 
 
 @router.post("/api/storefront/orders")
-async def storefront_submit_order(body: StorefrontOrderBody, request: Request):
+def storefront_submit_order(body: StorefrontOrderBody, request: Request):
     sid = request.cookies.get("pmb_sid")
     cart = cms_store.carts.get(sid or "", {})
     if not cart or sum(cart.values()) <= 0:
@@ -610,7 +610,7 @@ class StorefrontInquiryBody(BaseModel):
 
 
 @router.post("/api/storefront/inquiries")
-async def storefront_submit_inquiry(body: StorefrontInquiryBody, request: Request):
+def storefront_submit_inquiry(body: StorefrontInquiryBody, request: Request):
     now = utc_now_iso()
     with db_session() as conn:
         cid = _upsert_customer(conn, body.full_name, body.phone, body.email, "")
@@ -630,7 +630,7 @@ async def storefront_submit_inquiry(body: StorefrontInquiryBody, request: Reques
 # CUSTOMERS & INQUIRIES (§18)
 # ---------------------------------------------------------------------------
 @router.get("/api/admin/customers")
-async def list_customers(request: Request, q: str = Query(""), group: str = Query("all"), care_status: str = Query("all")):
+def list_customers(request: Request, q: str = Query(""), group: str = Query("all"), care_status: str = Query("all")):
     require_admin(request, "customers.view")
     where = ["1=1"]
     params: list[Any] = []
@@ -663,7 +663,7 @@ async def list_customers(request: Request, q: str = Query(""), group: str = Quer
 
 
 @router.get("/api/admin/customers/{customer_id}")
-async def get_customer_detail(customer_id: int, request: Request):
+def get_customer_detail(customer_id: int, request: Request):
     require_admin(request, "customers.view")
     with db_session() as conn:
         c = row_to_dict(conn.execute("SELECT * FROM customers WHERE id = ?", (customer_id,)).fetchone())
@@ -685,7 +685,7 @@ class CustomerBody(BaseModel):
 
 
 @router.post("/api/admin/customers")
-async def create_customer(body: CustomerBody, request: Request):
+def create_customer(body: CustomerBody, request: Request):
     user = require_admin(request, "customers.edit")
     now = utc_now_iso()
     with db_session() as conn:
@@ -699,7 +699,7 @@ async def create_customer(body: CustomerBody, request: Request):
 
 
 @router.patch("/api/admin/customers/{customer_id}")
-async def update_customer(customer_id: int, body: CustomerBody, request: Request):
+def update_customer(customer_id: int, body: CustomerBody, request: Request):
     user = require_admin(request, "customers.edit")
     with db_session() as conn:
         if not conn.execute("SELECT id FROM customers WHERE id = ?", (customer_id,)).fetchone():
@@ -713,7 +713,7 @@ async def update_customer(customer_id: int, body: CustomerBody, request: Request
 
 
 @router.get("/api/admin/customers/export/file")
-async def export_customers(request: Request):
+def export_customers(request: Request):
     require_admin(request, "customers.export")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT id, full_name, phone, email, address, customer_group, care_status, created_at FROM customers ORDER BY id DESC").fetchall())
@@ -727,7 +727,7 @@ async def export_customers(request: Request):
 
 
 @router.get("/api/admin/inquiries")
-async def list_inquiries(request: Request, status: str = Query("all")):
+def list_inquiries(request: Request, status: str = Query("all")):
     require_admin(request, "inquiries.manage")
     where = "WHERE status = ?" if (status and status != "all") else ""
     params = [status] if (status and status != "all") else []
@@ -742,7 +742,7 @@ class InquiryPatchBody(BaseModel):
 
 
 @router.patch("/api/admin/inquiries/{inquiry_id}")
-async def update_inquiry(inquiry_id: int, body: InquiryPatchBody, request: Request):
+def update_inquiry(inquiry_id: int, body: InquiryPatchBody, request: Request):
     user = require_admin(request, "inquiries.manage")
     with db_session() as conn:
         old = conn.execute("SELECT id, full_name FROM inquiries WHERE id = ?", (inquiry_id,)).fetchone()
@@ -760,7 +760,7 @@ async def update_inquiry(inquiry_id: int, body: InquiryPatchBody, request: Reque
 # PROMOTIONS & COUPONS (§19)
 # ---------------------------------------------------------------------------
 @router.get("/api/admin/promotions")
-async def list_promotions(request: Request):
+def list_promotions(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT * FROM promotions ORDER BY priority ASC, id DESC").fetchall())
@@ -788,7 +788,7 @@ class PromotionBody(BaseModel):
 
 
 @router.post("/api/admin/promotions")
-async def create_promotion(body: PromotionBody, request: Request):
+def create_promotion(body: PromotionBody, request: Request):
     user = require_admin(request, "promotions.manage")
     now = utc_now_iso()
     code_clean = body.code.strip().upper() if body.code and body.code.strip() else None
@@ -815,7 +815,7 @@ async def create_promotion(body: PromotionBody, request: Request):
 
 
 @router.patch("/api/admin/promotions/{promo_id}")
-async def update_promotion(promo_id: int, body: PromotionBody, request: Request):
+def update_promotion(promo_id: int, body: PromotionBody, request: Request):
     user = require_admin(request, "promotions.manage")
     now = utc_now_iso()
     code_clean = body.code.strip().upper() if body.code and body.code.strip() else None
@@ -844,7 +844,7 @@ async def update_promotion(promo_id: int, body: PromotionBody, request: Request)
 
 
 @router.delete("/api/admin/promotions/{promo_id}")
-async def delete_promotion(promo_id: int, request: Request):
+def delete_promotion(promo_id: int, request: Request):
     user = require_admin(request, "promotions.manage")
     with db_session() as conn:
         conn.execute("DELETE FROM promotions WHERE id = ?", (promo_id,))
@@ -857,7 +857,7 @@ async def delete_promotion(promo_id: int, request: Request):
 # SHOWROOMS & SITE SETTINGS (§20)
 # ---------------------------------------------------------------------------
 @router.get("/api/admin/showrooms")
-async def list_showrooms(request: Request):
+def list_showrooms(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT * FROM showrooms ORDER BY sort_order ASC, id ASC").fetchall())
@@ -877,7 +877,7 @@ class ShowroomBody(BaseModel):
 
 
 @router.post("/api/admin/showrooms")
-async def create_showroom(body: ShowroomBody, request: Request):
+def create_showroom(body: ShowroomBody, request: Request):
     user = require_admin(request, "showrooms.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -892,7 +892,7 @@ async def create_showroom(body: ShowroomBody, request: Request):
 
 
 @router.patch("/api/admin/showrooms/{showroom_id}")
-async def update_showroom(showroom_id: int, body: ShowroomBody, request: Request):
+def update_showroom(showroom_id: int, body: ShowroomBody, request: Request):
     user = require_admin(request, "showrooms.manage")
     with db_session() as conn:
         conn.execute(
@@ -905,7 +905,7 @@ async def update_showroom(showroom_id: int, body: ShowroomBody, request: Request
 
 
 @router.delete("/api/admin/showrooms/{showroom_id}")
-async def delete_showroom(showroom_id: int, request: Request):
+def delete_showroom(showroom_id: int, request: Request):
     user = require_admin(request, "showrooms.manage")
     with db_session() as conn:
         conn.execute("DELETE FROM showrooms WHERE id = ?", (showroom_id,))
@@ -915,7 +915,7 @@ async def delete_showroom(showroom_id: int, request: Request):
 
 
 @router.get("/api/admin/settings")
-async def get_site_settings(request: Request):
+def get_site_settings(request: Request):
     require_admin(request, "dashboard.view")
     return {"settings": cms_store.site_settings}
 
@@ -946,7 +946,7 @@ async def update_site_settings(request: Request):
 # AUDIT LOGS & REVISIONS RESTORE (§28)
 # ---------------------------------------------------------------------------
 @router.get("/api/admin/audit-logs")
-async def list_audit_logs(request: Request, entity_type: str = Query("all"), q: str = Query(""), page: int = Query(1, ge=1), limit: int = Query(40, ge=1, le=200)):
+def list_audit_logs(request: Request, entity_type: str = Query("all"), q: str = Query(""), page: int = Query(1, ge=1), limit: int = Query(40, ge=1, le=200)):
     require_admin(request, "audit.view")
     where = ["1=1"]
     params: list[Any] = []
@@ -967,7 +967,7 @@ async def list_audit_logs(request: Request, entity_type: str = Query("all"), q: 
 
 
 @router.get("/api/admin/revisions")
-async def list_revisions(request: Request, entity_type: str = Query("all"), entity_id: str = Query(""), limit: int = Query(40, ge=1, le=200)):
+def list_revisions(request: Request, entity_type: str = Query("all"), entity_id: str = Query(""), limit: int = Query(40, ge=1, le=200)):
     require_admin(request, "audit.view")
     where = ["1=1"]
     params: list[Any] = []
@@ -985,7 +985,7 @@ async def list_revisions(request: Request, entity_type: str = Query("all"), enti
 
 
 @router.post("/api/admin/revisions/{revision_id}/restore")
-async def restore_revision(revision_id: int, request: Request):
+def restore_revision(revision_id: int, request: Request):
     user = require_admin(request, "audit.view")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1051,7 +1051,7 @@ async def restore_revision(revision_id: int, request: Request):
 # BACKUP & RESTORE CENTER (§29)
 # ---------------------------------------------------------------------------
 @router.get("/api/admin/backup")
-async def get_backups(request: Request):
+def get_backups(request: Request):
     require_admin(request, "backup.manage")
     return {"items": list_backups()}
 
@@ -1062,7 +1062,7 @@ class BackupCreateBody(BaseModel):
 
 
 @router.post("/api/admin/backup")
-async def create_new_backup(body: BackupCreateBody, request: Request):
+def create_new_backup(body: BackupCreateBody, request: Request):
     user = require_admin(request, "backup.manage")
     info = create_backup(scope=body.scope, note=body.note, created_by=user["username"])
     with db_session() as conn:
@@ -1071,7 +1071,7 @@ async def create_new_backup(body: BackupCreateBody, request: Request):
 
 
 @router.get("/api/admin/backup/download/{filename}")
-async def download_backup(filename: str, request: Request):
+def download_backup(filename: str, request: Request):
     require_admin(request, "backup.manage")
     path = ensure_within_dir(BACKUPS_DIR / filename, BACKUPS_DIR)
     if not path.exists():
@@ -1099,7 +1099,7 @@ async def upload_backup_zip(request: Request, file: UploadFile = File(...)):
 
 
 @router.post("/api/admin/backup/restore/{filename}")
-async def restore_from_backup(filename: str, request: Request):
+def restore_from_backup(filename: str, request: Request):
     user = require_admin(request, "backup.manage")
     if user["role_code"] not in ("owner", "administrator"):
         raise HTTPException(status_code=403, detail="Chỉ Owner hoặc Administrator mới có quyền khôi phục dữ liệu.")

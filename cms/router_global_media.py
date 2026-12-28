@@ -96,7 +96,7 @@ class DownloadZipBody(BaseModel):
 # 1. Scan Control & Stats
 # ---------------------------------------------------------------------------
 @router.get("/scan-status")
-async def global_scan_status(request: Request):
+def global_scan_status(request: Request):
     require_admin(request, "dashboard.view")
     return {"scan": get_scan_state(), "stats": get_global_media_stats()}
 
@@ -121,7 +121,7 @@ async def trigger_global_scan(
 
 
 @router.get("/stats")
-async def global_stats(request: Request):
+def global_stats(request: Request):
     require_admin(request, "dashboard.view")
     return {"stats": get_global_media_stats(), "scan": get_scan_state()}
 
@@ -130,7 +130,7 @@ async def global_stats(request: Request):
 # 2. List, Filter, Search, Duplicates, Trash Listing
 # ---------------------------------------------------------------------------
 @router.get("")
-async def list_global_media(
+def list_global_media(
     request: Request,
     q: str = Query(""),
     filter_mode: str = Query("all"),
@@ -264,7 +264,7 @@ async def list_global_media(
 
 
 @router.get("/duplicates")
-async def list_duplicate_groups(
+def list_duplicate_groups(
     request: Request,
     mode: str = Query("exact"),  # exact | similar
     page: int = Query(1, ge=1),
@@ -345,7 +345,7 @@ async def list_duplicate_groups(
 
 
 @router.get("/trash")
-async def list_trashed_media(
+def list_trashed_media(
     request: Request,
     page: int = Query(1, ge=1),
     limit: int = Query(30, ge=1, le=100),
@@ -437,7 +437,7 @@ async def upload_global_media(
 
 
 @router.post("/check-external")
-async def check_external_urls(body: CheckExternalBody, request: Request):
+def check_external_urls(body: CheckExternalBody, request: Request):
     user = require_admin(request, "media.manage")
     with db_session() as conn:
         if body.media_ids:
@@ -469,7 +469,7 @@ async def check_external_urls(body: CheckExternalBody, request: Request):
 
 
 @router.post("/download-zip")
-async def download_selected_zip(body: DownloadZipBody, request: Request):
+def download_selected_zip(body: DownloadZipBody, request: Request):
     require_admin(request, "dashboard.view")
     if not body.media_ids:
         raise HTTPException(status_code=400, detail="Chưa chọn hình ảnh nào.")
@@ -509,7 +509,7 @@ async def download_selected_zip(body: DownloadZipBody, request: Request):
 
 
 @router.patch("/settings")
-async def update_trash_settings(body: TrashSettingsBody, request: Request):
+def update_trash_settings(body: TrashSettingsBody, request: Request):
     user = require_admin(request, "media.manage")
     days = max(1, min(3650, int(body.retention_days)))
     now = utc_now_iso()
@@ -530,7 +530,7 @@ async def update_trash_settings(body: TrashSettingsBody, request: Request):
 # 4. Delete Preview, Global Delete, Merge Duplicates & Trash Actions
 # ---------------------------------------------------------------------------
 @router.post("/delete-preview")
-async def preview_global_delete(body: DeletePreviewBody, request: Request):
+def preview_global_delete(body: DeletePreviewBody, request: Request):
     require_admin(request, "dashboard.view")
     if not body.media_ids:
         return {"total_items": 0, "total_refs": 0, "essential_items": [], "items": []}
@@ -548,7 +548,7 @@ async def preview_global_delete(body: DeletePreviewBody, request: Request):
 
 
 @router.post("/delete")
-async def execute_global_delete(body: GlobalDeleteBody, request: Request):
+def execute_global_delete(body: GlobalDeleteBody, request: Request):
     user = require_admin(request, "media.manage")
     try:
         res = delete_global_media(
@@ -566,7 +566,7 @@ async def execute_global_delete(body: GlobalDeleteBody, request: Request):
 
 
 @router.post("/duplicates/merge")
-async def execute_merge_duplicates(body: MergeDuplicatesBody, request: Request):
+def execute_merge_duplicates(body: MergeDuplicatesBody, request: Request):
     user = require_admin(request, "media.manage")
     try:
         return merge_duplicates(body.keep_media_id, body.remove_media_ids, user, client_ip=get_client_ip(request))
@@ -577,7 +577,7 @@ async def execute_merge_duplicates(body: MergeDuplicatesBody, request: Request):
 
 
 @router.post("/trash/{trash_id}/restore")
-async def execute_trash_restore(trash_id: int, body: RestoreTrashBody, request: Request):
+def execute_trash_restore(trash_id: int, body: RestoreTrashBody, request: Request):
     user = require_admin(request, "media.manage")
     try:
         res = restore_trashed_media(trash_id, user, conflict_mode=body.conflict_mode, client_ip=get_client_ip(request))
@@ -591,7 +591,7 @@ async def execute_trash_restore(trash_id: int, body: RestoreTrashBody, request: 
 
 
 @router.post("/trash/purge")
-async def execute_trash_purge(body: PurgeTrashBody, request: Request):
+def execute_trash_purge(body: PurgeTrashBody, request: Request):
     user = require_admin(request, "media.manage")
     if not body.trash_ids:
         raise HTTPException(status_code=400, detail="Chưa chọn mục nào để xóa vĩnh viễn.")
@@ -602,7 +602,7 @@ async def execute_trash_purge(body: PurgeTrashBody, request: Request):
 # 5. Parameterized Per-Media Routes (Thumbnails, Details, Replace)
 # ---------------------------------------------------------------------------
 @router.get("/thumb/{media_id}")
-async def serve_global_thumbnail(media_id: int, request: Request, size: int = Query(260, ge=96, le=520)):
+def serve_global_thumbnail(media_id: int, request: Request, size: int = Query(260, ge=96, le=520)):
     require_admin(request, "dashboard.view")
     try:
         fp, mime = get_or_build_thumbnail(media_id, size=size)
@@ -625,7 +625,7 @@ async def serve_global_thumbnail(media_id: int, request: Request, size: int = Qu
 
 
 @router.get("/{media_id}/details")
-async def get_global_media_details(media_id: int, request: Request):
+def get_global_media_details(media_id: int, request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         it = row_to_dict(conn.execute("SELECT * FROM global_media_items WHERE id = ? AND status='active'", (media_id,)).fetchone())
@@ -665,7 +665,7 @@ async def get_global_media_details(media_id: int, request: Request):
 
 
 @router.post("/{media_id}/replace")
-async def replace_global_media_route(media_id: int, body: GlobalReplaceBody, request: Request):
+def replace_global_media_route(media_id: int, body: GlobalReplaceBody, request: Request):
     user = require_admin(request, "media.manage")
     try:
         return replace_global_media(

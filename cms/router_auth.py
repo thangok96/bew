@@ -21,6 +21,7 @@ from cms.security import (
     ensure_system_roles,
     get_client_ip,
     get_current_admin_optional,
+    invalidate_session_cache,
     has_any_owner,
     hash_password,
     hash_session_token,
@@ -75,7 +76,7 @@ class UserUpdateBody(BaseModel):
 # Auth Endpoints
 # ---------------------------------------------------------------------------
 @router.get("/auth/status")
-async def auth_status(request: Request):
+def auth_status(request: Request):
     owner_exists = has_any_owner()
     user = get_current_admin_optional(request)
     if not user:
@@ -101,7 +102,7 @@ async def auth_status(request: Request):
 
 
 @router.post("/auth/setup")
-async def first_run_setup(body: SetupOwnerBody, request: Request):
+def first_run_setup(body: SetupOwnerBody, request: Request):
     """First-run Owner setup — automatically disabled permanently once any Owner exists."""
     if has_any_owner():
         raise HTTPException(
@@ -145,7 +146,7 @@ async def first_run_setup(body: SetupOwnerBody, request: Request):
 
 
 @router.post("/auth/login")
-async def admin_login(body: LoginBody, request: Request):
+def admin_login(body: LoginBody, request: Request):
     ip = get_client_ip(request)
     ua = request.headers.get("user-agent") or ""
     uname = body.username.strip()
@@ -213,13 +214,14 @@ async def admin_login(body: LoginBody, request: Request):
 
 
 @router.post("/auth/logout")
-async def admin_logout(request: Request):
+def admin_logout(request: Request):
     user = get_current_admin_optional(request)
     raw_token = request.cookies.get(SESSION_COOKIE_NAME)
     if raw_token:
         token_hash = hash_session_token(raw_token)
         with db_session() as conn:
             conn.execute("DELETE FROM sessions WHERE token_hash = ?", (token_hash,))
+            invalidate_session_cache()
             if user:
                 log_audit(conn, user, "logout", "auth", user["id"], "Đăng xuất phiên quản trị", ip=get_client_ip(request))
     resp = JSONResponse({"ok": True})
@@ -228,7 +230,7 @@ async def admin_logout(request: Request):
 
 
 @router.post("/auth/change-password")
-async def change_password(body: ChangePasswordBody, request: Request):
+def change_password(body: ChangePasswordBody, request: Request):
     user = require_admin(request)
     ip = get_client_ip(request)
     with db_session() as conn:
@@ -245,6 +247,7 @@ async def change_password(body: ChangePasswordBody, request: Request):
             "DELETE FROM sessions WHERE user_id = ? AND token_hash != ?",
             (user["id"], user["token_hash"]),
         )
+        invalidate_session_cache()
         log_audit(conn, user, "change_password", "user", user["id"], "Đổi mật khẩu tài khoản", ip=ip)
     return {"ok": True, "message": "Đã cập nhật mật khẩu thành công."}
 
@@ -253,7 +256,7 @@ async def change_password(body: ChangePasswordBody, request: Request):
 # Roles & Users Management (RBAC)
 # ---------------------------------------------------------------------------
 @router.get("/roles")
-async def list_roles(request: Request):
+def list_roles(request: Request):
     require_admin(request, "users.manage")
     with db_session() as conn:
         roles = rows_to_list(conn.execute("SELECT * FROM roles ORDER BY id ASC").fetchall())
@@ -269,7 +272,7 @@ async def list_roles(request: Request):
 
 
 @router.get("/users")
-async def list_users(request: Request):
+def list_users(request: Request):
     require_admin(request, "users.manage")
     with db_session() as conn:
         rows = rows_to_list(
@@ -292,7 +295,7 @@ async def list_users(request: Request):
 
 
 @router.post("/users")
-async def create_user(body: UserCreateBody, request: Request):
+def create_user(body: UserCreateBody, request: Request):
     actor = require_admin(request, "users.manage")
     ip = get_client_ip(request)
     if body.role_code == "owner" and actor["role_code"] != "owner":
@@ -323,7 +326,7 @@ async def create_user(body: UserCreateBody, request: Request):
 
 
 @router.patch("/users/{user_id}")
-async def update_user(user_id: int, body: UserUpdateBody, request: Request):
+def update_user(user_id: int, body: UserUpdateBody, request: Request):
     actor = require_admin(request, "users.manage")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -356,6 +359,7 @@ async def update_user(user_id: int, body: UserUpdateBody, request: Request):
             updates["is_active"] = 1 if body.is_active else 0
             if not body.is_active:
                 conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
+                invalidate_session_cache()
         if body.role_code is not None and body.role_code != target["role_code"]:
             if (body.role_code == "owner" or target["role_code"] == "owner") and actor["role_code"] != "owner":
                 raise HTTPException(status_code=403, detail="Chỉ Owner mới có thể thay đổi vai trò Owner.")
@@ -376,9 +380,11 @@ async def update_user(user_id: int, body: UserUpdateBody, request: Request):
                 raise HTTPException(status_code=400, detail="Mật khẩu mới tối thiểu 4 ký tự.")
             updates["password_hash"] = hash_password(body.new_password)
             conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
+            invalidate_session_cache()
 
         set_clause = ", ".join(f"{k} = ?" for k in updates.keys())
         conn.execute(f"UPDATE users SET {set_clause} WHERE id = ?", list(updates.values()) + [user_id])
+        invalidate_session_cache()
         log_audit(
             conn,
             actor,
@@ -397,7 +403,7 @@ async def update_user(user_id: int, body: UserUpdateBody, request: Request):
 # Global Admin Search (Command Palette / Top Bar Search)
 # ---------------------------------------------------------------------------
 @router.get("/search")
-async def global_admin_search(request: Request, q: str = Query("", min_length=1)):
+def global_admin_search(request: Request, q: str = Query("", min_length=1)):
     require_admin(request, "dashboard.view")
     like = f"%{q.strip()}%"
     with db_session() as conn:

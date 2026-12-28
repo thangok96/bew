@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    PIANO MIỀN BẮC CMS — WEBSITE, VISUAL EDITOR, MEDIA & CONTENT MODULES
    Visual Website Editor (3-Pane Live Preview), Theme Settings, Header & Menus,
    Banners & Sliders, Media Library (Transform/Usage/Replace), Video Shopping,
@@ -1155,9 +1155,10 @@
   // 8. SHOWROOMS & SEO / REDIRECTS (§20 & §22)
   // -------------------------------------------------------------------------
   A.registerView("showrooms", async (el) => {
-    async function render() {
-      const res = await api("/api/admin/showrooms");
-      const items = res.items || [];
+    let cache = null;
+    async function render(fresh) {
+      if (fresh || !cache) cache = (await api("/api/admin/showrooms")).items || [];
+      const items = cache;
       el.innerHTML = `
         <div class="adm-page-head">
           <div><h1 class="adm-page-title">Hệ thống Showroom (${items.length})</h1><div class="adm-page-sub">Đồng bộ tự động lên Trang chủ, Footer và trang Liên hệ</div></div>
@@ -1192,8 +1193,12 @@
             m.querySelector("#srSave").onclick = async () => {
               const fd = new FormData(m.querySelector("#srForm"));
               const payload = { name: String(fd.get("name")||""), address: String(fd.get("address")||""), hotline: String(fd.get("hotline")||""), hours: String(fd.get("hours")||""), map_url: String(fd.get("map_url")||""), sort_order: c.sort_order, is_visible: m.querySelector("[name=is_visible]").checked };
-              if (isE) await api(`/api/admin/showrooms/${c.id}`, { method: "PATCH", json: payload });
-              else await api("/api/admin/showrooms", { method: "POST", json: payload });
+              const saved = Object.assign({}, isE ? c : {}, payload, { is_visible: payload.is_visible ? 1 : 0 });
+              const btn = m.querySelector("#srSave"); btn.disabled = true; btn.textContent = "Đang lưu…";
+              try {
+                if (isE) { await api(`/api/admin/showrooms/${c.id}`, { method: "PATCH", json: payload }); cache = cache.map((x) => (x.id === c.id ? saved : x)); }
+                else { const r = await api("/api/admin/showrooms", { method: "POST", json: payload }); saved.id = r.id; cache = cache.concat([saved]); }
+              } catch (err) { btn.disabled = false; btn.textContent = "Lưu"; toast(err.message || "Lưu thất bại", "err"); return; }
               toast("Đã lưu Showroom!", "ok"); closeModal(); render();
             };
           },
@@ -1201,9 +1206,15 @@
       }
       el.querySelector("#srAdd").onclick = () => openSr(null);
       el.querySelectorAll(".sr-edit").forEach((b) => { b.onclick = () => openSr(byId[Number(b.dataset.id)]); });
-      el.querySelectorAll(".sr-del").forEach((b) => { b.onclick = async () => { if (!await confirmDialog({ title: "Xóa Showroom?", message: "Xác nhận xóa showroom này?", confirmText: "Xóa", danger: true })) return; await api(`/api/admin/showrooms/${b.dataset.id}`, { method: "DELETE" }); toast("Đã xóa showroom.", "ok"); render(); }; });
+      el.querySelectorAll(".sr-del").forEach((b) => { b.onclick = async () => {
+        if (!await confirmDialog({ title: "Xóa Showroom?", message: "Xác nhận xóa showroom này?", confirmText: "Xóa", danger: true })) return;
+        const sid = Number(b.dataset.id); const backup = cache;
+        cache = cache.filter((x) => x.id !== sid); render();
+        try { await api(`/api/admin/showrooms/${sid}`, { method: "DELETE" }); toast("Đã xóa showroom.", "ok"); }
+        catch (err) { cache = backup; render(); toast(err.message || "Xóa thất bại", "err"); }
+      }; });
     }
-    await render();
+    await render(true);
   });
 
   A.registerView("seo", async (el) => {

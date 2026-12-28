@@ -57,7 +57,7 @@ def _unique_handle(conn, table: str, col: str, base_text: str, exclude_id: Optio
 # PRODUCTS LIST / DETAIL / CREATE / UPDATE / QUICK EDIT / DUPLICATE / DELETE
 # ---------------------------------------------------------------------------
 @router.get("/products")
-async def list_admin_products(
+def list_admin_products(
     request: Request,
     q: str = Query(""),
     collection_id: Optional[int] = Query(None),
@@ -162,7 +162,7 @@ async def list_admin_products(
 
 
 @router.get("/products/{product_id}")
-async def get_admin_product(product_id: int, request: Request):
+def get_admin_product(product_id: int, request: Request):
     require_admin(request, "products.view")
     with db_session() as conn:
         row = conn.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
@@ -254,7 +254,7 @@ class ProductUpsertBody(BaseModel):
 
 
 @router.post("/products")
-async def create_product(body: ProductUpsertBody, request: Request):
+def create_product(body: ProductUpsertBody, request: Request):
     user = require_admin(request, "products.create")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -358,7 +358,7 @@ async def create_product(body: ProductUpsertBody, request: Request):
 
 
 @router.patch("/products/{product_id}")
-async def update_product(product_id: int, body: ProductUpsertBody, request: Request):
+def update_product(product_id: int, body: ProductUpsertBody, request: Request):
     user = require_admin(request, "products.edit")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -554,7 +554,7 @@ class ProductQuickPatch(BaseModel):
 
 
 @router.patch("/products/{product_id}/quick")
-async def quick_edit_product(product_id: int, body: ProductQuickPatch, request: Request):
+def quick_edit_product(product_id: int, body: ProductQuickPatch, request: Request):
     user = require_admin(request, "products.edit")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -623,7 +623,7 @@ async def quick_edit_product(product_id: int, body: ProductQuickPatch, request: 
 
 
 @router.post("/products/{product_id}/duplicate")
-async def duplicate_product(product_id: int, request: Request):
+def duplicate_product(product_id: int, request: Request):
     user = require_admin(request, "products.create")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -658,7 +658,7 @@ async def duplicate_product(product_id: int, request: Request):
 
 
 @router.delete("/products/{product_id}")
-async def soft_delete_product(product_id: int, request: Request, permanent: bool = Query(False)):
+def soft_delete_product(product_id: int, request: Request, permanent: bool = Query(False)):
     user = require_admin(request, "products.delete")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -679,7 +679,7 @@ async def soft_delete_product(product_id: int, request: Request, permanent: bool
 
 
 @router.post("/products/{product_id}/restore")
-async def restore_product(product_id: int, request: Request):
+def restore_product(product_id: int, request: Request):
     user = require_admin(request, "products.delete")
     ip = get_client_ip(request)
     with db_session() as conn:
@@ -748,7 +748,7 @@ def _calc_new_price(old_val: int, op: str, val: float, round_to: int) -> tuple[i
 
 
 @router.post("/pricing/preview")
-async def preview_batch_pricing(body: PriceBatchRequest, request: Request):
+def preview_batch_pricing(body: PriceBatchRequest, request: Request):
     require_admin(request, "pricing.edit")
     with db_session() as conn:
         targets = _resolve_batch_targets(conn, body)
@@ -788,7 +788,7 @@ async def preview_batch_pricing(body: PriceBatchRequest, request: Request):
 
 
 @router.post("/pricing/apply")
-async def apply_batch_pricing(body: PriceBatchRequest, request: Request):
+def apply_batch_pricing(body: PriceBatchRequest, request: Request):
     user = require_admin(request, "pricing.edit")
     ip = get_client_ip(request)
     field = body.target_field if body.target_field in ("price_vnd", "compare_at_price_vnd", "sale_price_vnd") else "price_vnd"
@@ -862,7 +862,7 @@ async def apply_batch_pricing(body: PriceBatchRequest, request: Request):
 
 
 @router.get("/pricing/history")
-async def get_price_history(request: Request, limit: int = Query(50, ge=1, le=200)):
+def get_price_history(request: Request, limit: int = Query(50, ge=1, le=200)):
     require_admin(request, "pricing.edit")
     with db_session() as conn:
         batches = rows_to_list(
@@ -894,7 +894,7 @@ async def get_price_history(request: Request, limit: int = Query(50, ge=1, le=20
 
 
 @router.post("/pricing/undo/{batch_id}")
-async def undo_price_batch(batch_id: str, request: Request):
+def undo_price_batch(batch_id: str, request: Request):
     user = require_admin(request, "pricing.edit")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -944,7 +944,7 @@ class BulkEditPayload(BaseModel):
 
 
 @router.post("/products/bulk-edit")
-async def bulk_edit_products(payload: BulkEditPayload, request: Request):
+def bulk_edit_products(payload: BulkEditPayload, request: Request):
     user = require_admin(request, "products.bulk")
     ip = get_client_ip(request)
     if not payload.rows:
@@ -1005,7 +1005,7 @@ class BulkActionPayload(BaseModel):
 
 
 @router.post("/products/bulk-action")
-async def bulk_action_products(payload: BulkActionPayload, request: Request):
+def bulk_action_products(payload: BulkActionPayload, request: Request):
     perm = "products.delete" if payload.action in ("delete", "archive", "restore") else "products.bulk"
     user = require_admin(request, perm)
     ip = get_client_ip(request)
@@ -1161,7 +1161,7 @@ class ImportCommitPayload(BaseModel):
 
 
 @router.post("/products/import/commit")
-async def commit_product_import(payload: ImportCommitPayload, request: Request):
+def commit_product_import(payload: ImportCommitPayload, request: Request):
     user = require_admin(request, "products.bulk")
     ip = get_client_ip(request)
     if not payload.items:
@@ -1231,7 +1231,7 @@ async def commit_product_import(payload: ImportCommitPayload, request: Request):
 
 
 @router.get("/products/export/file")
-async def export_products(request: Request, fmt: str = Query("xlsx")):
+def export_products(request: Request, fmt: str = Query("xlsx")):
     require_admin(request, "products.view")
     with db_session() as conn:
         rows = rows_to_list(
@@ -1273,7 +1273,7 @@ async def export_products(request: Request, fmt: str = Query("xlsx")):
 # COLLECTIONS TREE (Hierarchy, Drag-Drop Reorder, Safe Delete w/ Move)
 # ---------------------------------------------------------------------------
 @router.get("/collections")
-async def list_admin_collections(request: Request):
+def list_admin_collections(request: Request):
     require_admin(request, "products.view")
     with db_session() as conn:
         rows = rows_to_list(
@@ -1303,7 +1303,7 @@ class CollectionUpsertBody(BaseModel):
 
 
 @router.post("/collections")
-async def create_collection(body: CollectionUpsertBody, request: Request):
+def create_collection(body: CollectionUpsertBody, request: Request):
     user = require_admin(request, "collections.manage")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -1332,7 +1332,7 @@ async def create_collection(body: CollectionUpsertBody, request: Request):
 
 
 @router.patch("/collections/{collection_id}")
-async def update_collection(collection_id: int, body: CollectionUpsertBody, request: Request):
+def update_collection(collection_id: int, body: CollectionUpsertBody, request: Request):
     user = require_admin(request, "collections.manage")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -1382,7 +1382,7 @@ class CollectionReorderBody(BaseModel):
 
 
 @router.post("/collections/reorder")
-async def reorder_collections(body: CollectionReorderBody, request: Request):
+def reorder_collections(body: CollectionReorderBody, request: Request):
     user = require_admin(request, "collections.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1396,7 +1396,7 @@ async def reorder_collections(body: CollectionReorderBody, request: Request):
 
 
 @router.delete("/collections/{collection_id}")
-async def delete_collection(
+def delete_collection(
     collection_id: int,
     request: Request,
     move_to_id: Optional[int] = Query(None),
@@ -1435,7 +1435,7 @@ class CollectionProductsBody(BaseModel):
 
 
 @router.post("/collections/{collection_id}/products")
-async def assign_collection_products(collection_id: int, body: CollectionProductsBody, request: Request):
+def assign_collection_products(collection_id: int, body: CollectionProductsBody, request: Request):
     user = require_admin(request, "collections.manage")
     with db_session() as conn:
         for pid in body.product_ids:
@@ -1453,7 +1453,7 @@ async def assign_collection_products(collection_id: int, body: CollectionProduct
 # BRANDS CRUD
 # ---------------------------------------------------------------------------
 @router.get("/brands")
-async def list_admin_brands(request: Request):
+def list_admin_brands(request: Request):
     require_admin(request, "products.view")
     with db_session() as conn:
         rows = rows_to_list(
@@ -1482,7 +1482,7 @@ class BrandUpsertBody(BaseModel):
 
 
 @router.post("/brands")
-async def create_brand(body: BrandUpsertBody, request: Request):
+def create_brand(body: BrandUpsertBody, request: Request):
     user = require_admin(request, "brands.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1503,7 +1503,7 @@ async def create_brand(body: BrandUpsertBody, request: Request):
 
 
 @router.patch("/brands/{brand_id}")
-async def update_brand(brand_id: int, body: BrandUpsertBody, request: Request):
+def update_brand(brand_id: int, body: BrandUpsertBody, request: Request):
     user = require_admin(request, "brands.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1528,7 +1528,7 @@ async def update_brand(brand_id: int, body: BrandUpsertBody, request: Request):
 
 
 @router.delete("/brands/{brand_id}")
-async def delete_brand(brand_id: int, request: Request):
+def delete_brand(brand_id: int, request: Request):
     user = require_admin(request, "brands.manage")
     with db_session() as conn:
         old = conn.execute("SELECT name FROM brands WHERE id = ?", (brand_id,)).fetchone()
@@ -1545,7 +1545,7 @@ async def delete_brand(brand_id: int, request: Request):
 # INVENTORY & VARIANTS MANAGEMENT (§10)
 # ---------------------------------------------------------------------------
 @router.get("/inventory")
-async def list_inventory(
+def list_inventory(
     request: Request,
     q: str = Query(""),
     status: str = Query("all"),
@@ -1611,7 +1611,7 @@ class InventoryAdjustBody(BaseModel):
 
 
 @router.patch("/inventory/{variant_id}")
-async def adjust_inventory(variant_id: int, body: InventoryAdjustBody, request: Request):
+def adjust_inventory(variant_id: int, body: InventoryAdjustBody, request: Request):
     user = require_admin(request, "inventory.edit")
     ip = get_client_ip(request)
     now = utc_now_iso()
@@ -1655,7 +1655,7 @@ async def adjust_inventory(variant_id: int, body: InventoryAdjustBody, request: 
 
 
 @router.get("/inventory/logs")
-async def list_inventory_logs(request: Request, limit: int = Query(60, ge=1, le=200)):
+def list_inventory_logs(request: Request, limit: int = Query(60, ge=1, le=200)):
     require_admin(request, "products.view")
     with db_session() as conn:
         rows = rows_to_list(
@@ -1677,7 +1677,7 @@ async def list_inventory_logs(request: Request, limit: int = Query(60, ge=1, le=
 # INSTRUMENT-SPECIFIC PRODUCT ATTRIBUTES
 # ---------------------------------------------------------------------------
 @router.get("/attributes")
-async def list_attributes(request: Request):
+def list_attributes(request: Request):
     require_admin(request, "products.view")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT * FROM product_attributes ORDER BY instrument_group, sort_order, id").fetchall())
@@ -1698,7 +1698,7 @@ class AttributeBody(BaseModel):
 
 
 @router.post("/attributes")
-async def create_attribute(body: AttributeBody, request: Request):
+def create_attribute(body: AttributeBody, request: Request):
     user = require_admin(request, "attributes.manage")
     key = slugify(body.attr_key).replace("-", "_")
     with db_session() as conn:
@@ -1715,7 +1715,7 @@ async def create_attribute(body: AttributeBody, request: Request):
 
 
 @router.delete("/attributes/{attr_id}")
-async def delete_attribute(attr_id: int, request: Request):
+def delete_attribute(attr_id: int, request: Request):
     user = require_admin(request, "attributes.manage")
     with db_session() as conn:
         conn.execute("DELETE FROM product_attributes WHERE id = ?", (attr_id,))

@@ -239,6 +239,7 @@ class TursoConnection:
         self._in_tx: bool = False
         self._closed: bool = False
         self._fk: bool = False
+        self._deferred: list[dict[str, Any]] = []
         self._session = _shared_session()
         self._headers = {
             "Authorization": f"Bearer {self.auth_token}",
@@ -330,6 +331,10 @@ class TursoConnection:
                 stmt["args"] = args
             upper = cleaned.upper()
             exec_req = {"type": "execute", "stmt": stmt}
+            if self._in_tx and upper.startswith("INSERT INTO AUDIT_LOGS"):
+                # Fire-and-forget log row: sent together with COMMIT (saves one network round trip).
+                self._deferred.append(exec_req)
+                return TursoCursor([], [], 1, None)
             if self._in_tx:
                 results = self._pipeline([exec_req], close_after=False)
             elif self._is_read(upper) and not self._baton:
@@ -384,13 +389,15 @@ class TursoConnection:
     def commit(self) -> None:
         with self._lock:
             if self._in_tx:
-                self._pipeline([{"type": "execute", "stmt": {"sql": "COMMIT"}}], close_after=True)
+                pending, self._deferred = self._deferred, []
+                self._pipeline(pending + [{"type": "execute", "stmt": {"sql": "COMMIT"}}], close_after=True)
                 self._in_tx = False
             elif self._baton:
                 self._pipeline([], close_after=True)
 
     def rollback(self) -> None:
         with self._lock:
+            self._deferred = []
             if self._in_tx:
                 try:
                     self._pipeline([{"type": "execute", "stmt": {"sql": "ROLLBACK"}}], close_after=True)

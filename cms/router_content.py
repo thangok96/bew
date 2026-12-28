@@ -113,7 +113,7 @@ def _replace_media_url_globally(conn, old_url: str, new_url: str) -> int:
 # MEDIA LIBRARY (§13)
 # ---------------------------------------------------------------------------
 @router.get("/media")
-async def list_media(
+def list_media(
     request: Request,
     q: str = Query(""),
     folder: str = Query("all"),
@@ -153,7 +153,7 @@ async def list_media(
 
 
 @router.get("/media/{media_id}/usage")
-async def get_media_usage(media_id: int, request: Request):
+def get_media_usage(media_id: int, request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         m = conn.execute("SELECT * FROM media WHERE id = ?", (media_id,)).fetchone()
@@ -242,7 +242,7 @@ class MediaImportUrlBody(BaseModel):
 
 
 @router.post("/media/import-url")
-async def import_media_url(body: MediaImportUrlBody, request: Request):
+def import_media_url(body: MediaImportUrlBody, request: Request):
     user = require_admin(request, "media.manage")
     safe_url = validate_external_url_ssrf(body.url)
     try:
@@ -311,7 +311,7 @@ class MediaPatchBody(BaseModel):
 
 
 @router.patch("/media/{media_id}")
-async def update_media_meta(media_id: int, body: MediaPatchBody, request: Request):
+def update_media_meta(media_id: int, body: MediaPatchBody, request: Request):
     user = require_admin(request, "media.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -346,7 +346,7 @@ class MediaTransformBody(BaseModel):
 
 
 @router.post("/media/{media_id}/transform")
-async def transform_media(media_id: int, body: MediaTransformBody, request: Request):
+def transform_media(media_id: int, body: MediaTransformBody, request: Request):
     user = require_admin(request, "media.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -433,7 +433,7 @@ async def transform_media(media_id: int, body: MediaTransformBody, request: Requ
 
 
 @router.post("/media/{media_id}/restore-original")
-async def restore_original_media(media_id: int, request: Request):
+def restore_original_media(media_id: int, request: Request):
     user = require_admin(request, "media.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -473,7 +473,7 @@ class MediaReplaceBody(BaseModel):
 
 
 @router.post("/media/{media_id}/replace-all")
-async def replace_media_everywhere(media_id: int, body: MediaReplaceBody, request: Request):
+def replace_media_everywhere(media_id: int, body: MediaReplaceBody, request: Request):
     user = require_admin(request, "media.manage")
     with db_session() as conn:
         m = conn.execute("SELECT * FROM media WHERE id = ?", (media_id,)).fetchone()
@@ -486,7 +486,7 @@ async def replace_media_everywhere(media_id: int, body: MediaReplaceBody, reques
 
 
 @router.delete("/media/{media_id}")
-async def delete_media(
+def delete_media(
     media_id: int,
     request: Request,
     force: bool = Query(False),
@@ -520,7 +520,7 @@ async def delete_media(
 # BANNERS & HERO SLIDER (§14)
 # ---------------------------------------------------------------------------
 @router.get("/banners")
-async def list_banners(request: Request):
+def list_banners(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT * FROM banners ORDER BY placement, sort_order ASC, id ASC").fetchall())
@@ -549,7 +549,7 @@ class BannerBody(BaseModel):
 
 
 @router.post("/banners")
-async def create_banner(body: BannerBody, request: Request):
+def create_banner(body: BannerBody, request: Request):
     user = require_admin(request, "banners.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -576,7 +576,7 @@ async def create_banner(body: BannerBody, request: Request):
 
 
 @router.patch("/banners/{banner_id}")
-async def update_banner(banner_id: int, body: BannerBody, request: Request):
+def update_banner(banner_id: int, body: BannerBody, request: Request):
     user = require_admin(request, "banners.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -607,7 +607,7 @@ async def update_banner(banner_id: int, body: BannerBody, request: Request):
 
 
 @router.post("/banners/{banner_id}/duplicate")
-async def duplicate_banner(banner_id: int, request: Request):
+def duplicate_banner(banner_id: int, request: Request):
     user = require_admin(request, "banners.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -633,7 +633,7 @@ class ReorderIdsBody(BaseModel):
 
 
 @router.post("/banners/reorder")
-async def reorder_banners(body: ReorderIdsBody, request: Request):
+def reorder_banners(body: ReorderIdsBody, request: Request):
     user = require_admin(request, "banners.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -645,7 +645,7 @@ async def reorder_banners(body: ReorderIdsBody, request: Request):
 
 
 @router.delete("/banners/{banner_id}")
-async def delete_banner(banner_id: int, request: Request):
+def delete_banner(banner_id: int, request: Request):
     user = require_admin(request, "banners.manage")
     with db_session() as conn:
         old = conn.execute("SELECT * FROM banners WHERE id = ?", (banner_id,)).fetchone()
@@ -669,7 +669,7 @@ def _extract_yt_id(url: str) -> str:
 
 
 @router.get("/videos")
-async def list_videos(request: Request):
+def list_videos(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(
@@ -699,7 +699,7 @@ class VideoBody(BaseModel):
 
 
 @router.post("/videos")
-async def create_video(body: VideoBody, request: Request):
+def create_video(body: VideoBody, request: Request):
     user = require_admin(request, "videos.manage")
     now = utc_now_iso()
     yt = body.youtube_id.strip() or (_extract_yt_id(body.video_url) if body.source_type == "youtube" else "")
@@ -721,7 +721,7 @@ async def create_video(body: VideoBody, request: Request):
 
 
 @router.patch("/videos/{video_id}")
-async def update_video(video_id: int, body: VideoBody, request: Request):
+def update_video(video_id: int, body: VideoBody, request: Request):
     user = require_admin(request, "videos.manage")
     now = utc_now_iso()
     yt = body.youtube_id.strip() or (_extract_yt_id(body.video_url) if body.source_type == "youtube" else "")
@@ -745,7 +745,7 @@ async def update_video(video_id: int, body: VideoBody, request: Request):
 
 
 @router.post("/videos/reorder")
-async def reorder_videos(body: ReorderIdsBody, request: Request):
+def reorder_videos(body: ReorderIdsBody, request: Request):
     user = require_admin(request, "videos.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -757,7 +757,7 @@ async def reorder_videos(body: ReorderIdsBody, request: Request):
 
 
 @router.delete("/videos/{video_id}")
-async def delete_video(video_id: int, request: Request):
+def delete_video(video_id: int, request: Request):
     user = require_admin(request, "videos.manage")
     with db_session() as conn:
         conn.execute("DELETE FROM videos WHERE id = ?", (video_id,))
@@ -804,7 +804,7 @@ def _validate_menu_links(items: list[Any]) -> list[dict[str, str]]:
 
 
 @router.get("/menus")
-async def list_menus(request: Request):
+def list_menus(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT * FROM menus ORDER BY id ASC").fetchall())
@@ -820,7 +820,7 @@ class MenuUpdateBody(BaseModel):
 
 
 @router.put("/menus/{code}")
-async def update_menu(code: str, body: MenuUpdateBody, request: Request):
+def update_menu(code: str, body: MenuUpdateBody, request: Request):
     user = require_admin(request, "menus.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -845,7 +845,7 @@ async def update_menu(code: str, body: MenuUpdateBody, request: Request):
 # VISUAL WEBSITE EDITOR: SECTIONS & THEME SETTINGS (§11 & §21)
 # ---------------------------------------------------------------------------
 @router.get("/sections")
-async def list_sections(request: Request, page_key: str = Query("home")):
+def list_sections(request: Request, page_key: str = Query("home")):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(
@@ -869,7 +869,7 @@ class SectionCreateBody(BaseModel):
 
 
 @router.post("/sections")
-async def add_section(body: SectionCreateBody, request: Request):
+def add_section(body: SectionCreateBody, request: Request):
     user = require_admin(request, "website.edit")
     now = utc_now_iso()
     skey = f"{slugify(body.section_type)}-{uuid.uuid4().hex[:6]}"
@@ -890,7 +890,7 @@ async def add_section(body: SectionCreateBody, request: Request):
 
 
 @router.post("/sections/{section_id}/duplicate")
-async def duplicate_section(section_id: int, request: Request):
+def duplicate_section(section_id: int, request: Request):
     user = require_admin(request, "website.edit")
     now = utc_now_iso()
     with db_session() as conn:
@@ -932,7 +932,7 @@ class SectionsDraftBody(BaseModel):
 
 
 @router.post("/sections/save")
-async def save_sections(body: SectionsDraftBody, request: Request):
+def save_sections(body: SectionsDraftBody, request: Request):
     user = require_admin(request, "website.edit")
     now = utc_now_iso()
     with db_session() as conn:
@@ -965,7 +965,7 @@ async def save_sections(body: SectionsDraftBody, request: Request):
 
 
 @router.post("/sections/reset-default")
-async def reset_sections_default(request: Request):
+def reset_sections_default(request: Request):
     user = require_admin(request, "website.edit")
     now = utc_now_iso()
     create_backup(scope="theme", note="Auto backup before reset homepage sections", created_by=user["username"])
@@ -987,7 +987,7 @@ async def reset_sections_default(request: Request):
 
 
 @router.delete("/sections/{section_id}")
-async def delete_section(section_id: int, request: Request):
+def delete_section(section_id: int, request: Request):
     user = require_admin(request, "website.edit")
     with db_session() as conn:
         old = conn.execute("SELECT title FROM sections WHERE id = ?", (section_id,)).fetchone()
@@ -1003,7 +1003,7 @@ async def delete_section(section_id: int, request: Request):
 # THEME SETTINGS & PRESETS (§21)
 # ---------------------------------------------------------------------------
 @router.get("/theme")
-async def get_theme_settings(request: Request):
+def get_theme_settings(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         presets = rows_to_list(conn.execute("SELECT * FROM theme_settings ORDER BY is_default DESC, id ASC").fetchall())
@@ -1023,7 +1023,7 @@ class ThemeSaveBody(BaseModel):
 
 
 @router.post("/theme")
-async def save_theme(body: ThemeSaveBody, request: Request):
+def save_theme(body: ThemeSaveBody, request: Request):
     user = require_admin(request, "theme.manage")
     now = utc_now_iso()
     merged = {**DEFAULT_THEME_SETTINGS, **body.settings}
@@ -1059,7 +1059,7 @@ async def save_theme(body: ThemeSaveBody, request: Request):
 
 
 @router.post("/theme/activate/{preset_name}")
-async def activate_theme_preset(preset_name: str, request: Request):
+def activate_theme_preset(preset_name: str, request: Request):
     user = require_admin(request, "theme.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1074,7 +1074,7 @@ async def activate_theme_preset(preset_name: str, request: Request):
 
 
 @router.post("/theme/reset-default")
-async def reset_theme_default(request: Request):
+def reset_theme_default(request: Request):
     user = require_admin(request, "theme.manage")
     now = utc_now_iso()
     create_backup(scope="theme", note="Auto backup before theme reset", created_by=user["username"])
@@ -1093,7 +1093,7 @@ async def reset_theme_default(request: Request):
 # ARTICLES (1,308+) & STATIC PAGES (§16)
 # ---------------------------------------------------------------------------
 @router.get("/articles")
-async def list_articles(
+def list_articles(
     request: Request,
     q: str = Query(""),
     category: str = Query("all"),
@@ -1127,7 +1127,7 @@ async def list_articles(
 
 
 @router.get("/articles/{article_id}")
-async def get_article(article_id: int, request: Request):
+def get_article(article_id: int, request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         row = conn.execute("SELECT * FROM articles WHERE id = ?", (article_id,)).fetchone()
@@ -1164,7 +1164,7 @@ class ArticleUpsertBody(BaseModel):
 
 
 @router.post("/articles")
-async def create_article(body: ArticleUpsertBody, request: Request):
+def create_article(body: ArticleUpsertBody, request: Request):
     user = require_admin(request, "articles.manage")
     now = utc_now_iso()
     cat = slugify(body.category or "news")
@@ -1202,7 +1202,7 @@ async def create_article(body: ArticleUpsertBody, request: Request):
 
 
 @router.patch("/articles/{article_id}")
-async def update_article(article_id: int, body: ArticleUpsertBody, request: Request):
+def update_article(article_id: int, body: ArticleUpsertBody, request: Request):
     user = require_admin(request, "articles.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1247,7 +1247,7 @@ async def update_article(article_id: int, body: ArticleUpsertBody, request: Requ
 
 
 @router.delete("/articles/{article_id}")
-async def delete_article(article_id: int, request: Request):
+def delete_article(article_id: int, request: Request):
     user = require_admin(request, "articles.manage")
     with db_session() as conn:
         old = conn.execute("SELECT title FROM articles WHERE id = ?", (article_id,)).fetchone()
@@ -1263,7 +1263,7 @@ async def delete_article(article_id: int, request: Request):
 # STATIC PAGES (§16)
 # ---------------------------------------------------------------------------
 @router.get("/pages")
-async def list_pages(request: Request):
+def list_pages(request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT id, slug, title, status, noindex, updated_at FROM pages WHERE is_deleted = 0 ORDER BY id ASC").fetchall())
@@ -1271,7 +1271,7 @@ async def list_pages(request: Request):
 
 
 @router.get("/pages/{page_id}")
-async def get_page(page_id: int, request: Request):
+def get_page(page_id: int, request: Request):
     require_admin(request, "dashboard.view")
     with db_session() as conn:
         row = conn.execute("SELECT * FROM pages WHERE id = ?", (page_id,)).fetchone()
@@ -1299,7 +1299,7 @@ class PageUpsertBody(BaseModel):
 
 
 @router.post("/pages")
-async def create_page(body: PageUpsertBody, request: Request):
+def create_page(body: PageUpsertBody, request: Request):
     user = require_admin(request, "pages.manage")
     now = utc_now_iso()
     base = slugify(body.slug or body.title)
@@ -1323,7 +1323,7 @@ async def create_page(body: PageUpsertBody, request: Request):
 
 
 @router.patch("/pages/{page_id}")
-async def update_page(page_id: int, body: PageUpsertBody, request: Request):
+def update_page(page_id: int, body: PageUpsertBody, request: Request):
     user = require_admin(request, "pages.manage")
     now = utc_now_iso()
     with db_session() as conn:
@@ -1353,7 +1353,7 @@ async def update_page(page_id: int, body: PageUpsertBody, request: Request):
 
 
 @router.delete("/pages/{page_id}")
-async def delete_page(page_id: int, request: Request):
+def delete_page(page_id: int, request: Request):
     user = require_admin(request, "pages.manage")
     with db_session() as conn:
         old = conn.execute("SELECT title FROM pages WHERE id = ?", (page_id,)).fetchone()
@@ -1369,7 +1369,7 @@ async def delete_page(page_id: int, request: Request):
 # SEO & 301 REDIRECTS (§22)
 # ---------------------------------------------------------------------------
 @router.get("/redirects")
-async def list_redirects(request: Request):
+def list_redirects(request: Request):
     require_admin(request, "seo.manage")
     with db_session() as conn:
         rows = rows_to_list(conn.execute("SELECT * FROM redirects ORDER BY id DESC").fetchall())
@@ -1383,7 +1383,7 @@ class RedirectBody(BaseModel):
 
 
 @router.post("/redirects")
-async def create_redirect(body: RedirectBody, request: Request):
+def create_redirect(body: RedirectBody, request: Request):
     user = require_admin(request, "seo.manage")
     src = "/" + body.source_path.strip().lstrip("/")
     tgt = body.target_path.strip()
@@ -1402,7 +1402,7 @@ async def create_redirect(body: RedirectBody, request: Request):
 
 
 @router.delete("/redirects/{redirect_id}")
-async def delete_redirect(redirect_id: int, request: Request):
+def delete_redirect(redirect_id: int, request: Request):
     user = require_admin(request, "seo.manage")
     with db_session() as conn:
         conn.execute("DELETE FROM redirects WHERE id = ?", (redirect_id,))
